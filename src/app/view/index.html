@@ -19,6 +19,9 @@
 			url: "/static/openapi.json",
 			dom_id: '#swagger-ui',
 			deepLinking: true,
+			filter: true,
+			docExpansion: "none",
+			displayRequestDuration: true,
 			presets: [
 			  SwaggerUIBundle.presets.apis,
 			  SwaggerUIStandalonePreset

@@ -6,7 +6,7 @@
       "email": "ivanovdmitry91@gmail.com", 
       "url": "https://github.com/Stivo182/oscript-httpbin"
     }, 
-    "version": "1.1.0"
+    "version": "2.1.0"
   }, 
   "paths": {
     "/absolute-redirect/{n}": {
@@ -14,8 +14,9 @@
         "parameters": [
           {
             "in": "path", 
+            "required": true,
             "name": "n", 
-            "type": "int"
+            "type": "integer"
           }
         ], 
         "produces": [
@@ -105,6 +106,14 @@
       }
     }, 
     "/anything/{anything}": {
+      "parameters": [
+        {
+          "in": "path",
+          "required": true,
+          "name": "anything",
+          "type": "string"
+        }
+      ],
       "delete": {
         "produces": [
           "application/json"
@@ -182,6 +191,7 @@
           {
             "default": "SFRUUEJJTiBpcyBhd2Vzb21l", 
             "in": "path", 
+            "required": true,
             "name": "value", 
             "type": "string"
           }
@@ -205,11 +215,13 @@
         "parameters": [
           {
             "in": "path", 
+            "required": true,
             "name": "user", 
             "type": "string"
-          }, 
+          },
           {
             "in": "path", 
+            "required": true,
             "name": "passwd", 
             "type": "string"
           }
@@ -237,9 +249,7 @@
           {
             "in": "header", 
             "name": "Authorization", 
-            "schema": {
-              "type": "string"
-            }
+            "type": "string"
           }
         ], 
         "produces": [
@@ -280,8 +290,14 @@
         "parameters": [
           {
             "in": "path", 
+            "required": true,
             "name": "n", 
-            "type": "int"
+            "type": "integer"
+          },
+          {
+            "in": "query",
+            "name": "seed",
+            "type": "integer"
           }
         ], 
         "produces": [
@@ -303,11 +319,13 @@
         "parameters": [
           {
             "in": "header", 
-            "name": "If-Modified-Since"
+            "name": "If-Modified-Since",
+            "type": "string"
           }, 
           {
             "in": "header", 
-            "name": "If-None-Match"
+            "name": "If-None-Match",
+            "type": "string"
           }
         ], 
         "produces": [
@@ -332,6 +350,7 @@
         "parameters": [
           {
             "in": "path", 
+            "required": true,
             "name": "value", 
             "type": "integer"
           }
@@ -368,21 +387,14 @@
     }, 
     "/cookies/delete": {
       "get": {
+        "description": "Accepts arbitrary query parameters as cookie names and values.",
         "parameters": [
           {
-            "allowEmptyValue": true, 
-            "explode": true, 
-            "in": "query", 
-            "name": "freeform", 
-            "schema": {
-              "additionalProperties": {
-                "type": "string"
-              }, 
-              "type": "object"
-            }, 
-            "style": "form"
+            "in": "query",
+            "name": "name",
+            "type": "string"
           }
-        ], 
+        ],
         "produces": [
           "text/plain"
         ], 
@@ -399,21 +411,14 @@
     }, 
     "/cookies/set": {
       "get": {
+        "description": "Accepts arbitrary query parameters as cookie names and values.",
         "parameters": [
           {
-            "allowEmptyValue": true, 
-            "explode": true, 
-            "in": "query", 
-            "name": "freeform", 
-            "schema": {
-              "additionalProperties": {
-                "type": "string"
-              }, 
-              "type": "object"
-            }, 
-            "style": "form"
+            "in": "query",
+            "name": "name",
+            "type": "string"
           }
-        ], 
+        ],
         "produces": [
           "text/plain"
         ], 
@@ -433,11 +438,13 @@
         "parameters": [
           {
             "in": "path", 
+            "required": true,
             "name": "name", 
             "type": "string"
           }, 
           {
             "in": "path", 
+            "required": true,
             "name": "value", 
             "type": "string"
           }
@@ -477,8 +484,10 @@
         "parameters": [
           {
             "in": "path", 
+            "required": true,
             "name": "delay", 
-            "type": "int"
+            "type": "number",
+            "format": "double"
           }
         ], 
         "produces": [
@@ -489,7 +498,7 @@
             "description": "A delayed response."
           }
         }, 
-        "summary": "Returns a delayed response (max of 10 seconds).", 
+        "summary": "Returns a delayed response.",
         "tags": [
           "Dynamic data"
         ]
@@ -498,8 +507,10 @@
         "parameters": [
           {
             "in": "path", 
+            "required": true,
             "name": "delay", 
-            "type": "int"
+            "type": "number",
+            "format": "double"
           }
         ], 
         "produces": [
@@ -510,7 +521,7 @@
             "description": "A delayed response."
           }
         }, 
-        "summary": "Returns a delayed response (max of 10 seconds).", 
+        "summary": "Returns a delayed response.",
         "tags": [
           "Dynamic data"
         ]
@@ -519,8 +530,10 @@
         "parameters": [
           {
             "in": "path", 
+            "required": true,
             "name": "delay", 
-            "type": "int"
+            "type": "number",
+            "format": "double"
           }
         ], 
         "produces": [
@@ -531,7 +544,7 @@
             "description": "A delayed response."
           }
         }, 
-        "summary": "Returns a delayed response (max of 10 seconds).", 
+        "summary": "Returns a delayed response.",
         "tags": [
           "Dynamic data"
         ]
@@ -540,8 +553,10 @@
         "parameters": [
           {
             "in": "path", 
+            "required": true,
             "name": "delay", 
-            "type": "int"
+            "type": "number",
+            "format": "double"
           }
         ], 
         "produces": [
@@ -552,7 +567,7 @@
             "description": "A delayed response."
           }
         }, 
-        "summary": "Returns a delayed response (max of 10 seconds).", 
+        "summary": "Returns a delayed response.",
         "tags": [
           "Dynamic data"
         ]
@@ -561,8 +576,10 @@
         "parameters": [
           {
             "in": "path", 
+            "required": true,
             "name": "delay", 
-            "type": "int"
+            "type": "number",
+            "format": "double"
           }
         ], 
         "produces": [
@@ -573,12 +590,12 @@
             "description": "A delayed response."
           }
         }, 
-        "summary": "Returns a delayed response (max of 10 seconds).", 
+        "summary": "Returns a delayed response.",
         "tags": [
           "Dynamic data"
         ]
       }
-    }, 
+    },
     "/delete": {
       "delete": {
         "produces": [
@@ -628,15 +645,25 @@
       }
     }, 
     "/etag/{etag}": {
+      "parameters": [
+        {
+          "in": "path",
+          "required": true,
+          "name": "etag",
+          "type": "string"
+        }
+      ],
       "get": {
         "parameters": [
           {
             "in": "header", 
-            "name": "If-None-Match"
-          }, 
+            "name": "If-None-Match",
+            "type": "string"
+          },
           {
             "in": "header", 
-            "name": "If-Match"
+            "name": "If-Match",
+            "type": "string"
           }
         ], 
         "produces": [
@@ -709,11 +736,13 @@
         "parameters": [
           {
             "in": "path", 
+            "required": true,
             "name": "user", 
             "type": "string"
           }, 
           {
             "in": "path", 
+            "required": true,
             "name": "passwd", 
             "type": "string"
           }
@@ -753,6 +782,13 @@
     }, 
     "/image": {
       "get": {
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Accept",
+            "type": "string"
+          }
+        ],
         "produces": [
           "image/webp", 
           "image/svg+xml", 
@@ -872,13 +908,15 @@
         "parameters": [
           {
             "in": "path", 
+            "required": true,
             "name": "n", 
-            "type": "int"
+            "type": "integer"
           }, 
           {
             "in": "path", 
+            "required": true,
             "name": "offset", 
-            "type": "int"
+            "type": "integer"
           }
         ], 
         "produces": [
@@ -895,6 +933,30 @@
         ]
       }
     }, 
+    "/links/{n}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "required": true,
+            "name": "n",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "text/html"
+        ],
+        "responses": {
+          "302": {
+            "description": "A redirection to the first links page."
+          }
+        },
+        "summary": "Redirects to the first page of n links.",
+        "tags": [
+          "Dynamic data"
+        ]
+      }
+    },
     "/patch": {
       "patch": {
         "produces": [
@@ -969,7 +1031,7 @@
           {
             "in": "query", 
             "name": "status_code", 
-            "type": "int"
+            "type": "integer"
           }
         ], 
         "produces": [
@@ -1011,7 +1073,7 @@
             "in": "formData", 
             "name": "status_code", 
             "required": false, 
-            "type": "int"
+            "type": "integer"
           }
         ], 
         "produces": [
@@ -1039,7 +1101,7 @@
             "in": "formData", 
             "name": "status_code", 
             "required": false, 
-            "type": "int"
+            "type": "integer"
           }
         ], 
         "produces": [
@@ -1061,8 +1123,14 @@
         "parameters": [
           {
             "in": "path", 
+            "required": true,
             "name": "n", 
-            "type": "int"
+            "type": "integer"
+          },
+          {
+            "in": "query",
+            "name": "absolute",
+            "type": "boolean"
           }
         ], 
         "produces": [
@@ -1084,8 +1152,9 @@
         "parameters": [
           {
             "in": "path", 
+            "required": true,
             "name": "n", 
-            "type": "int"
+            "type": "integer"
           }
         ], 
         "produces": [
@@ -1104,21 +1173,14 @@
     }, 
     "/response-headers": {
       "get": {
+        "description": "Accepts arbitrary query parameters as response headers.",
         "parameters": [
           {
-            "allowEmptyValue": true, 
-            "explode": true, 
-            "in": "query", 
-            "name": "freeform", 
-            "schema": {
-              "additionalProperties": {
-                "type": "string"
-              }, 
-              "type": "object"
-            }, 
-            "style": "form"
+            "in": "query",
+            "name": "X-Test",
+            "type": "string"
           }
-        ], 
+        ],
         "produces": [
           "application/json"
         ], 
@@ -1133,21 +1195,14 @@
         ]
       }, 
       "post": {
+        "description": "Accepts arbitrary query parameters as response headers.",
         "parameters": [
           {
-            "allowEmptyValue": true, 
-            "explode": true, 
-            "in": "query", 
-            "name": "freeform", 
-            "schema": {
-              "additionalProperties": {
-                "type": "string"
-              }, 
-              "type": "object"
-            }, 
-            "style": "form"
+            "in": "query",
+            "name": "X-Test",
+            "type": "string"
           }
-        ], 
+        ],
         "produces": [
           "application/json"
         ], 
@@ -1183,7 +1238,9 @@
         "parameters": [
           {
             "in": "path", 
-            "name": "codes"
+            "required": true,
+            "name": "codes",
+            "type": "string"
           }
         ], 
         "produces": [
@@ -1215,7 +1272,9 @@
         "parameters": [
           {
             "in": "path", 
-            "name": "codes"
+            "required": true,
+            "name": "codes",
+            "type": "string"
           }
         ], 
         "produces": [
@@ -1247,7 +1306,9 @@
         "parameters": [
           {
             "in": "path", 
-            "name": "codes"
+            "required": true,
+            "name": "codes",
+            "type": "string"
           }
         ], 
         "produces": [
@@ -1279,7 +1340,9 @@
         "parameters": [
           {
             "in": "path", 
-            "name": "codes"
+            "required": true,
+            "name": "codes",
+            "type": "string"
           }
         ], 
         "produces": [
@@ -1311,7 +1374,9 @@
         "parameters": [
           {
             "in": "path", 
-            "name": "codes"
+            "required": true,
+            "name": "codes",
+            "type": "string"
           }
         ], 
         "produces": [
@@ -1377,8 +1442,9 @@
         "parameters": [
           {
             "in": "path", 
+            "required": true,
             "name": "n", 
-            "type": "int"
+            "type": "integer"
           }
         ],
         "produces": [
@@ -1428,7 +1494,6 @@
       }
     }
   }, 
-  "protocol": "http", 
   "schemes": [
     "http"
   ], 

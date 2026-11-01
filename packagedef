@@ -7,7 +7,6 @@
     .ВерсияСреды("2.0.0")
     .ВключитьФайл("src")
     .ВключитьФайл("packagedef")
-    .ВключитьФайл("autumn-properties.json")
     .ВключитьФайл("appsettings.json")
     .ВключитьФайл("README.md")
     .ВключитьФайл("LICENSE")

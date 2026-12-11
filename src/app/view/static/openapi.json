@@ -6,7 +6,7 @@
       "email": "ivanovdmitry91@gmail.com", 
       "url": "https://github.com/Stivo182/oscript-httpbin"
     }, 
-    "version": "2.1.0"
+    "version": "2.2.0"
   }, 
   "paths": {
     "/absolute-redirect/{n}": {

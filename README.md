@@ -14,17 +14,18 @@
     * 2.2\. [Тестирование через OneUnit](#testing-oneunit)
     * 2.3\. [Тестирование через 1testrunner](#testing-1testrunner)
     * 2.4\. [Swagger UI](#swagger-ui)
-* 3\. [Совместимость](#compatibility)
-* 4\. [Программный интерфейс](#api)
-* 5\. [Пользовательские эндпоинты](#custom-endpoints)
-* 6\. [Ограничения](#limitations)
-* 7\. [Сравнение с httpbin.org](#comparison)
+* 3\. [Программный интерфейс](#api)
+* 4\. [Пользовательские эндпоинты](#custom-endpoints)
+* 5\. [Ограничения](#limitations)
+* 6\. [Сравнение с httpbin.org](#comparison)
 
 ## Установка <a name="installation"></a>
 
 ``` bash
 opm install httpbin
 ```
+
+Требуется OneScript 2.2.1 или новее.
 
 ## Использование <a name="usage"></a>
 
@@ -127,16 +128,6 @@ httpbin run
 ### Swagger UI
 
 На стартовой странице сервиса (по умолчанию: `http://127.0.0.1:3333`) доступна интерактивная документация API через **Swagger UI**, а также возможность отправки запросов и получения ответов.
-
-## Совместимость <a name="compatibility"></a>
-
-Поддерживаемые платформы и версии OneScript::
-
-| ОС | OneScript 1.9 | OneScript 2.0 |
-| --- | --- | --- |
-| **Windows** | ✅ | ✅ |
-| **Linux** | ✅ | ✅ |
-| **MacOS** | ✅ | ✅ |
 
 ## Программный интерфейс <a name="api"></a>
 

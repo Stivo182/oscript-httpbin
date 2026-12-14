@@ -464,13 +464,13 @@ curl http://127.0.0.1:3333/order/add
 | `/cookies/delete?name` | ✅ | ✅ |
 | `/basic-auth/:user/:passwd` | ✅ | ✅ |
 | `/hidden-basic-auth/:user/:passwd` | ✅ | ✅ |
-| `/digest-auth/:qop/:user/:passwd/:algorithm` | ❌ | ✅ |
-| `/digest-auth/:qop/:user/:passwd` | ❌ | ✅ |
+| `/digest-auth/:qop/:user/:passwd/:algorithm` | ✅ | ✅ |
+| `/digest-auth/:qop/:user/:passwd` | ✅ | ✅ |
 | `/bearer` | ✅ | ✅ |
-| `/stream/:n` | ❌ | ✅ |
+| `/stream/:n` | ✅ | ✅ |
 | `/delay/:n` | ✅ | ✅ |
-| `/drip?numbytes=n&duration=s&delay=s&code=code` | ❌ | ✅ |
-| `/range/:n?duration=s&chunk_size=:n` | ❌ | ✅ |
+| `/drip?numbytes=n&duration=s&delay=s&code=code` | ✅ | ✅ |
+| `/range/:n?duration=s&chunk_size=n` | ✅ | ✅ |
 | `/html` | ✅ | ✅ |
 | `/robots.txt` | ✅ | ✅ |
 | `/deny` | ✅ | ✅ |
@@ -478,7 +478,7 @@ curl http://127.0.0.1:3333/order/add
 | `/cache/:n` | ✅ | ✅ |
 | `/etag/:etag` | ✅ | ✅ |
 | `/bytes/:n` | ✅ | ✅ |
-| `/stream-bytes/:n` | ❌ | ✅ |
+| `/stream-bytes/:n` | ✅ | ✅ |
 | `/links/:n` | ✅ | ✅ |
 | `/links/:n/:offset` | ✅ | ✅ |
 | `/image` | ✅ | ✅ |

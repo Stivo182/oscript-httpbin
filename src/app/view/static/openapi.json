@@ -1,110 +1,1084 @@
 {
   "info": {
-    "title": "oscript-httpbin", 
-    "description": "Cервис тестирования HTTP клиента разработанный на OneScript + WINOW", 
+    "title": "oscript-httpbin",
+    "description": "Cервис тестирования HTTP клиента разработанный на OneScript + WINOW",
     "contact": {
-      "email": "ivanovdmitry91@gmail.com", 
+      "email": "ivanovdmitry91@gmail.com",
       "url": "https://github.com/Stivo182/oscript-httpbin"
-    }, 
+    },
     "version": "3.0.0"
-  }, 
+  },
   "paths": {
+    "/digest-auth/{qop}/{user}/{passwd}": {
+      "parameters": [
+        {
+          "name": "qop",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "auth, auth-int or none. Other values offer both modes."
+        },
+        {
+          "name": "user",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "passwd",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "require-cookie",
+          "in": "query",
+          "type": "boolean",
+          "default": false,
+          "description": "Require the client to return the cookie set by the challenge."
+        }
+      ],
+      "get": {
+        "summary": "Challenge HTTP Digest authentication",
+        "tags": [
+          "Auth"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authenticated.",
+            "headers": {
+              "Set-Cookie": {
+                "type": "string"
+              }
+            },
+            "schema": {
+              "type": "object",
+              "required": [
+                "authenticated",
+                "authorized",
+                "user"
+              ],
+              "properties": {
+                "authenticated": {
+                  "type": "boolean"
+                },
+                "authorized": {
+                  "type": "boolean"
+                },
+                "user": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Digest challenge.",
+            "headers": {
+              "WWW-Authenticate": {
+                "type": "string"
+              },
+              "Set-Cookie": {
+                "type": "string"
+              }
+            }
+          },
+          "403": {
+            "description": "The cookie from the challenge was missing or incorrect."
+          }
+        },
+        "description": "The endpoint also supports TRACE. With auth-int, the digest includes the raw request body."
+      },
+      "head": {
+        "summary": "Return status and headers without a body",
+        "tags": [
+          "Auth"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authenticated.",
+            "headers": {
+              "Set-Cookie": {
+                "type": "string"
+              }
+            }
+          },
+          "401": {
+            "description": "Digest challenge.",
+            "headers": {
+              "WWW-Authenticate": {
+                "type": "string"
+              },
+              "Set-Cookie": {
+                "type": "string"
+              }
+            }
+          },
+          "403": {
+            "description": "The cookie from the challenge was missing or incorrect."
+          }
+        }
+      },
+      "options": {
+        "summary": "Report allowed HTTP methods",
+        "responses": {
+          "200": {
+            "description": "Empty response.",
+            "headers": {
+              "Allow": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      },
+      "post": {
+        "summary": "Challenge HTTP Digest authentication",
+        "tags": [
+          "Auth"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}/get/responses/200"
+          },
+          "401": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}/get/responses/401"
+          },
+          "403": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}/get/responses/403"
+          }
+        }
+      },
+      "put": {
+        "summary": "Challenge HTTP Digest authentication",
+        "tags": [
+          "Auth"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}/get/responses/200"
+          },
+          "401": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}/get/responses/401"
+          },
+          "403": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}/get/responses/403"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Challenge HTTP Digest authentication",
+        "tags": [
+          "Auth"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}/get/responses/200"
+          },
+          "401": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}/get/responses/401"
+          },
+          "403": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}/get/responses/403"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Challenge HTTP Digest authentication",
+        "tags": [
+          "Auth"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}/get/responses/200"
+          },
+          "401": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}/get/responses/401"
+          },
+          "403": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}/get/responses/403"
+          }
+        }
+      }
+    },
+    "/digest-auth/{qop}/{user}/{passwd}/{algorithm}": {
+      "parameters": [
+        {
+          "name": "qop",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "auth, auth-int or none. Other values offer both modes."
+        },
+        {
+          "name": "user",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "passwd",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "algorithm",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "default": "MD5",
+          "description": "MD5, SHA-256 or SHA-512. Unknown values fall back to MD5."
+        },
+        {
+          "name": "require-cookie",
+          "in": "query",
+          "type": "boolean",
+          "default": false,
+          "description": "Require the client to return the cookie set by the challenge."
+        }
+      ],
+      "get": {
+        "summary": "Challenge HTTP Digest authentication",
+        "tags": [
+          "Auth"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authenticated.",
+            "headers": {
+              "Set-Cookie": {
+                "type": "string"
+              }
+            },
+            "schema": {
+              "type": "object",
+              "required": [
+                "authenticated",
+                "authorized",
+                "user"
+              ],
+              "properties": {
+                "authenticated": {
+                  "type": "boolean"
+                },
+                "authorized": {
+                  "type": "boolean"
+                },
+                "user": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Digest challenge.",
+            "headers": {
+              "WWW-Authenticate": {
+                "type": "string"
+              },
+              "Set-Cookie": {
+                "type": "string"
+              }
+            }
+          },
+          "403": {
+            "description": "The cookie from the challenge was missing or incorrect."
+          }
+        },
+        "description": "The endpoint also supports TRACE. With auth-int, the digest includes the raw request body."
+      },
+      "head": {
+        "summary": "Return status and headers without a body",
+        "tags": [
+          "Auth"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authenticated.",
+            "headers": {
+              "Set-Cookie": {
+                "type": "string"
+              }
+            }
+          },
+          "401": {
+            "description": "Digest challenge.",
+            "headers": {
+              "WWW-Authenticate": {
+                "type": "string"
+              },
+              "Set-Cookie": {
+                "type": "string"
+              }
+            }
+          },
+          "403": {
+            "description": "The cookie from the challenge was missing or incorrect."
+          }
+        }
+      },
+      "options": {
+        "summary": "Report allowed HTTP methods",
+        "responses": {
+          "200": {
+            "description": "Empty response.",
+            "headers": {
+              "Allow": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      },
+      "post": {
+        "summary": "Challenge HTTP Digest authentication",
+        "tags": [
+          "Auth"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/200"
+          },
+          "401": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/401"
+          },
+          "403": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/403"
+          }
+        }
+      },
+      "put": {
+        "summary": "Challenge HTTP Digest authentication",
+        "tags": [
+          "Auth"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/200"
+          },
+          "401": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/401"
+          },
+          "403": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/403"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Challenge HTTP Digest authentication",
+        "tags": [
+          "Auth"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/200"
+          },
+          "401": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/401"
+          },
+          "403": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/403"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Challenge HTTP Digest authentication",
+        "tags": [
+          "Auth"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/200"
+          },
+          "401": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/401"
+          },
+          "403": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/403"
+          }
+        }
+      }
+    },
+    "/stream/{n}": {
+      "parameters": [
+        {
+          "name": "n",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      ],
+      "get": {
+        "summary": "Stream JSON records",
+        "tags": [
+          "Dynamic data"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "One JSON object terminated by LF per record.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          "400": {
+            "description": "Invalid parameter.",
+            "schema": {
+              "type": "object",
+              "required": [
+                "status_code",
+                "error",
+                "detail"
+              ],
+              "properties": {
+                "status_code": {
+                  "type": "integer"
+                },
+                "error": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The path does not contain a decimal count."
+          }
+        },
+        "description": "Records contain url, args, headers, origin and a zero-based id. An empty stream has zero records."
+      },
+      "head": {
+        "summary": "Return status and headers without a body",
+        "tags": [
+          "Dynamic data"
+        ],
+        "responses": {
+          "200": {
+            "description": "One JSON object terminated by LF per record."
+          },
+          "400": {
+            "description": "Invalid parameter."
+          },
+          "404": {
+            "description": "The path does not contain a decimal count."
+          }
+        }
+      },
+      "options": {
+        "summary": "Report allowed HTTP methods",
+        "responses": {
+          "200": {
+            "description": "Empty response.",
+            "headers": {
+              "Allow": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Dynamic data"
+        ]
+      }
+    },
+    "/stream-bytes/{n}": {
+      "parameters": [
+        {
+          "name": "n",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1048576
+        },
+        {
+          "name": "seed",
+          "in": "query",
+          "type": "integer",
+          "description": "Seed shared with the local /bytes generator."
+        },
+        {
+          "name": "chunk_size",
+          "in": "query",
+          "type": "integer",
+          "minimum": 1,
+          "default": 10240,
+          "description": "Maximum bytes per write."
+        }
+      ],
+      "get": {
+        "summary": "Stream random bytes",
+        "tags": [
+          "Dynamic data"
+        ],
+        "produces": [
+          "application/octet-stream",
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Exactly n random bytes.",
+            "schema": {
+              "type": "file"
+            }
+          },
+          "400": {
+            "description": "Invalid parameter.",
+            "schema": {
+              "type": "object",
+              "required": [
+                "status_code",
+                "error",
+                "detail"
+              ],
+              "properties": {
+                "status_code": {
+                  "type": "integer"
+                },
+                "error": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The path does not contain a decimal count."
+          }
+        }
+      },
+      "head": {
+        "summary": "Return status and headers without a body",
+        "tags": [
+          "Dynamic data"
+        ],
+        "responses": {
+          "200": {
+            "description": "Exactly n random bytes."
+          },
+          "400": {
+            "description": "Invalid parameter."
+          },
+          "404": {
+            "description": "The path does not contain a decimal count."
+          }
+        }
+      },
+      "options": {
+        "summary": "Report allowed HTTP methods",
+        "responses": {
+          "200": {
+            "description": "Empty response.",
+            "headers": {
+              "Allow": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Dynamic data"
+        ]
+      }
+    },
+    "/range/{n}": {
+      "parameters": [
+        {
+          "name": "n",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576
+        },
+        {
+          "name": "Range",
+          "in": "header",
+          "type": "string",
+          "description": "bytes=first-last, bytes=first- or bytes=-suffix."
+        },
+        {
+          "name": "duration",
+          "in": "query",
+          "type": "string",
+          "default": "0",
+          "description": "Decimal seconds or a duration such as 100ms. Maximum 10 seconds."
+        },
+        {
+          "name": "chunk_size",
+          "in": "query",
+          "type": "integer",
+          "minimum": 1,
+          "default": 10240,
+          "description": "Maximum bytes per write."
+        }
+      ],
+      "get": {
+        "summary": "Stream a byte range",
+        "tags": [
+          "Dynamic data"
+        ],
+        "produces": [
+          "application/octet-stream",
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "The complete resource.",
+            "headers": {
+              "Accept-Ranges": {
+                "type": "string"
+              },
+              "ETag": {
+                "type": "string"
+              },
+              "Content-Range": {
+                "type": "string"
+              },
+              "Content-Length": {
+                "type": "integer"
+              }
+            },
+            "schema": {
+              "type": "file"
+            }
+          },
+          "206": {
+            "description": "Part of the resource.",
+            "headers": {
+              "Accept-Ranges": {
+                "type": "string"
+              },
+              "ETag": {
+                "type": "string"
+              },
+              "Content-Range": {
+                "type": "string"
+              },
+              "Content-Length": {
+                "type": "integer"
+              }
+            },
+            "schema": {
+              "type": "file"
+            }
+          },
+          "400": {
+            "description": "Invalid parameter.",
+            "schema": {
+              "type": "object",
+              "required": [
+                "status_code",
+                "error",
+                "detail"
+              ],
+              "properties": {
+                "status_code": {
+                  "type": "integer"
+                },
+                "error": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The path does not contain a decimal count."
+          },
+          "416": {
+            "description": "The range is invalid or unsatisfiable.",
+            "headers": {
+              "Accept-Ranges": {
+                "type": "string"
+              },
+              "ETag": {
+                "type": "string"
+              },
+              "Content-Range": {
+                "type": "string"
+              },
+              "Content-Length": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "description": "The resource repeats the ASCII letters a to z. Offsets are inclusive."
+      },
+      "head": {
+        "summary": "Return status and headers without a body",
+        "tags": [
+          "Dynamic data"
+        ],
+        "responses": {
+          "200": {
+            "description": "The complete resource.",
+            "headers": {
+              "Accept-Ranges": {
+                "type": "string"
+              },
+              "ETag": {
+                "type": "string"
+              },
+              "Content-Range": {
+                "type": "string"
+              },
+              "Content-Length": {
+                "type": "integer"
+              }
+            }
+          },
+          "206": {
+            "description": "Part of the resource.",
+            "headers": {
+              "Accept-Ranges": {
+                "type": "string"
+              },
+              "ETag": {
+                "type": "string"
+              },
+              "Content-Range": {
+                "type": "string"
+              },
+              "Content-Length": {
+                "type": "integer"
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameter."
+          },
+          "404": {
+            "description": "The path does not contain a decimal count."
+          },
+          "416": {
+            "description": "The range is invalid or unsatisfiable.",
+            "headers": {
+              "Accept-Ranges": {
+                "type": "string"
+              },
+              "ETag": {
+                "type": "string"
+              },
+              "Content-Range": {
+                "type": "string"
+              },
+              "Content-Length": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      },
+      "options": {
+        "summary": "Report allowed HTTP methods",
+        "responses": {
+          "200": {
+            "description": "Empty response.",
+            "headers": {
+              "Allow": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Dynamic data"
+        ]
+      }
+    },
+    "/drip": {
+      "parameters": [
+        {
+          "name": "numbytes",
+          "in": "query",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576,
+          "default": 10
+        },
+        {
+          "name": "duration",
+          "in": "query",
+          "type": "string",
+          "default": "2",
+          "description": "Decimal seconds or a duration such as 100ms. Maximum 10 seconds."
+        },
+        {
+          "name": "delay",
+          "in": "query",
+          "type": "string",
+          "default": "0",
+          "description": "Initial delay. Together with duration, at most 10 seconds."
+        },
+        {
+          "name": "code",
+          "in": "query",
+          "type": "integer",
+          "minimum": 200,
+          "maximum": 599,
+          "default": 200
+        },
+        {
+          "name": "chunked",
+          "in": "query",
+          "type": "boolean",
+          "default": false,
+          "description": "Transfer without Content-Length."
+        }
+      ],
+      "get": {
+        "summary": "Drip bytes with pauses",
+        "tags": [
+          "Dynamic data"
+        ],
+        "produces": [
+          "application/octet-stream",
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Timed stream of asterisks.",
+            "headers": {
+              "Content-Length": {
+                "type": "integer"
+              },
+              "Server-Timing": {
+                "type": "string"
+              }
+            },
+            "schema": {
+              "type": "file"
+            }
+          },
+          "400": {
+            "description": "Invalid parameter.",
+            "schema": {
+              "type": "object",
+              "required": [
+                "status_code",
+                "error",
+                "detail"
+              ],
+              "properties": {
+                "status_code": {
+                  "type": "integer"
+                },
+                "error": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "The requested HTTP status. Codes 204, 205 and 304 have no body.",
+            "headers": {
+              "Content-Length": {
+                "type": "integer"
+              },
+              "Server-Timing": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "head": {
+        "summary": "Return status and headers without a body",
+        "tags": [
+          "Dynamic data"
+        ],
+        "responses": {
+          "200": {
+            "description": "Timed stream of asterisks.",
+            "headers": {
+              "Content-Length": {
+                "type": "integer"
+              },
+              "Server-Timing": {
+                "type": "string"
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameter."
+          },
+          "default": {
+            "description": "The requested HTTP status. Codes 204, 205 and 304 have no body.",
+            "headers": {
+              "Content-Length": {
+                "type": "integer"
+              },
+              "Server-Timing": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "options": {
+        "summary": "Report allowed HTTP methods",
+        "responses": {
+          "200": {
+            "description": "Empty response.",
+            "headers": {
+              "Allow": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Dynamic data"
+        ]
+      }
+    },
     "/absolute-redirect/{n}": {
       "get": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "n", 
+            "name": "n",
             "type": "integer"
           }
-        ], 
+        ],
         "produces": [
           "text/html"
-        ], 
+        ],
         "responses": {
           "302": {
             "description": "A redirection."
           }
-        }, 
-        "summary": "Absolutely 302 Redirects n times.", 
+        },
+        "summary": "Absolutely 302 Redirects n times.",
         "tags": [
           "Redirects"
         ]
       }
-    }, 
+    },
     "/anything": {
       "delete": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Anything passed in request"
           }
-        }, 
-        "summary": "Returns anything passed in request data.", 
+        },
+        "summary": "Returns anything passed in request data.",
         "tags": [
           "Anything"
         ]
-      }, 
+      },
       "get": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Anything passed in request"
           }
-        }, 
-        "summary": "Returns anything passed in request data.", 
+        },
+        "summary": "Returns anything passed in request data.",
         "tags": [
           "Anything"
         ]
-      }, 
+      },
       "patch": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Anything passed in request"
           }
-        }, 
-        "summary": "Returns anything passed in request data.", 
+        },
+        "summary": "Returns anything passed in request data.",
         "tags": [
           "Anything"
         ]
-      }, 
+      },
       "post": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Anything passed in request"
           }
-        }, 
-        "summary": "Returns anything passed in request data.", 
+        },
+        "summary": "Returns anything passed in request data.",
         "tags": [
           "Anything"
         ]
-      }, 
+      },
       "put": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Anything passed in request"
           }
-        }, 
-        "summary": "Returns anything passed in request data.", 
+        },
+        "summary": "Returns anything passed in request data.",
         "tags": [
           "Anything"
         ]
       }
-    }, 
+    },
     "/anything/{anything}": {
       "parameters": [
         {
@@ -117,181 +1091,181 @@
       "delete": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Anything passed in request"
           }
-        }, 
-        "summary": "Returns anything passed in request data.", 
+        },
+        "summary": "Returns anything passed in request data.",
         "tags": [
           "Anything"
         ]
-      }, 
+      },
       "get": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Anything passed in request"
           }
-        }, 
-        "summary": "Returns anything passed in request data.", 
+        },
+        "summary": "Returns anything passed in request data.",
         "tags": [
           "Anything"
         ]
-      }, 
+      },
       "patch": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Anything passed in request"
           }
-        }, 
-        "summary": "Returns anything passed in request data.", 
+        },
+        "summary": "Returns anything passed in request data.",
         "tags": [
           "Anything"
         ]
-      }, 
+      },
       "post": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Anything passed in request"
           }
-        }, 
-        "summary": "Returns anything passed in request data.", 
+        },
+        "summary": "Returns anything passed in request data.",
         "tags": [
           "Anything"
         ]
-      }, 
+      },
       "put": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Anything passed in request"
           }
-        }, 
-        "summary": "Returns anything passed in request data.", 
+        },
+        "summary": "Returns anything passed in request data.",
         "tags": [
           "Anything"
         ]
       }
-    }, 
+    },
     "/base64/{value}": {
       "get": {
         "parameters": [
           {
-            "default": "SFRUUEJJTiBpcyBhd2Vzb21l", 
-            "in": "path", 
+            "default": "SFRUUEJJTiBpcyBhd2Vzb21l",
+            "in": "path",
             "required": true,
-            "name": "value", 
+            "name": "value",
             "type": "string"
           }
-        ], 
+        ],
         "produces": [
           "text/html"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Decoded base64 content."
           }
-        }, 
-        "summary": "Decodes base64url-encoded string.", 
+        },
+        "summary": "Decodes base64url-encoded string.",
         "tags": [
           "Dynamic data"
         ]
       }
-    }, 
+    },
     "/basic-auth/{user}/{passwd}": {
       "get": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "user", 
+            "name": "user",
             "type": "string"
           },
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "passwd", 
+            "name": "passwd",
             "type": "string"
           }
-        ], 
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Sucessful authentication."
-          }, 
+          },
           "401": {
             "description": "Unsuccessful authentication."
           }
-        }, 
-        "summary": "Prompts the user for authorization using HTTP Basic Auth.", 
+        },
+        "summary": "Prompts the user for authorization using HTTP Basic Auth.",
         "tags": [
           "Auth"
         ]
       }
-    }, 
+    },
     "/bearer": {
       "get": {
         "parameters": [
           {
-            "in": "header", 
-            "name": "Authorization", 
+            "in": "header",
+            "name": "Authorization",
             "type": "string"
           }
-        ], 
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Sucessful authentication."
-          }, 
+          },
           "401": {
             "description": "Unsuccessful authentication."
           }
-        }, 
-        "summary": "Prompts the user for authorization using bearer authentication.", 
+        },
+        "summary": "Prompts the user for authorization using bearer authentication.",
         "tags": [
           "Auth"
         ]
       }
-    }, 
+    },
     "/brotli": {
       "get": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Brotli-encoded data."
           }
-        }, 
-        "summary": "Returns Brotli-encoded data.", 
+        },
+        "summary": "Returns Brotli-encoded data.",
         "tags": [
           "Response formats"
         ]
       }
-    }, 
+    },
     "/bytes/{n}": {
       "get": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "n", 
+            "name": "n",
             "type": "integer"
           },
           {
@@ -299,92 +1273,92 @@
             "name": "seed",
             "type": "integer"
           }
-        ], 
+        ],
         "produces": [
           "application/octet-stream"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Bytes."
           }
-        }, 
-        "summary": "Returns n random bytes generated with given seed", 
+        },
+        "summary": "Returns n random bytes generated with given seed",
         "tags": [
           "Dynamic data"
         ]
       }
-    }, 
+    },
     "/cache": {
       "get": {
         "parameters": [
           {
-            "in": "header", 
+            "in": "header",
             "name": "If-Modified-Since",
             "type": "string"
-          }, 
+          },
           {
-            "in": "header", 
+            "in": "header",
             "name": "If-None-Match",
             "type": "string"
           }
-        ], 
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Cached response"
-          }, 
+          },
           "304": {
             "description": "Modified"
           }
-        }, 
-        "summary": "Returns a 304 if an If-Modified-Since header or If-None-Match is present. Returns the same as a GET otherwise.", 
+        },
+        "summary": "Returns a 304 if an If-Modified-Since header or If-None-Match is present. Returns the same as a GET otherwise.",
         "tags": [
           "Response inspection"
         ]
       }
-    }, 
+    },
     "/cache/{value}": {
       "get": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "value", 
+            "name": "value",
             "type": "integer"
           }
-        ], 
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Cache control set"
           }
-        }, 
-        "summary": "Sets a Cache-Control header for n seconds.", 
+        },
+        "summary": "Sets a Cache-Control header for n seconds.",
         "tags": [
           "Response inspection"
         ]
       }
-    }, 
+    },
     "/cookies": {
       "get": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Set cookies."
           }
-        }, 
-        "summary": "Returns cookie data.", 
+        },
+        "summary": "Returns cookie data.",
         "tags": [
           "Cookies"
         ]
       }
-    }, 
+    },
     "/cookies/delete": {
       "get": {
         "description": "Accepts arbitrary query parameters as cookie names and values.",
@@ -397,18 +1371,18 @@
         ],
         "produces": [
           "text/plain"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Redirect to cookie list"
           }
-        }, 
-        "summary": "Deletes cookie(s) as provided by the query string and redirects to cookie list.", 
+        },
+        "summary": "Deletes cookie(s) as provided by the query string and redirects to cookie list.",
         "tags": [
           "Cookies"
         ]
       }
-    }, 
+    },
     "/cookies/set": {
       "get": {
         "description": "Accepts arbitrary query parameters as cookie names and values.",
@@ -421,59 +1395,59 @@
         ],
         "produces": [
           "text/plain"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Redirect to cookie list"
           }
-        }, 
-        "summary": "Sets cookie(s) as provided by the query string and redirects to cookie list.", 
+        },
+        "summary": "Sets cookie(s) as provided by the query string and redirects to cookie list.",
         "tags": [
           "Cookies"
         ]
       }
-    }, 
+    },
     "/cookies/set/{name}/{value}": {
       "get": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "name", 
+            "name": "name",
             "type": "string"
-          }, 
+          },
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "value", 
+            "name": "value",
             "type": "string"
           }
-        ], 
+        ],
         "produces": [
           "text/plain"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Set cookies and redirects to cookie list."
           }
-        }, 
-        "summary": "Sets a cookie and redirects to cookie list.", 
+        },
+        "summary": "Sets a cookie and redirects to cookie list.",
         "tags": [
           "Cookies"
         ]
       }
-    }, 
+    },
     "/deflate": {
       "get": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Defalte-encoded data."
           }
-        }, 
-        "summary": "Returns Deflate-encoded data.", 
+        },
+        "summary": "Returns Deflate-encoded data.",
         "tags": [
           "Response formats"
         ]
@@ -483,113 +1457,113 @@
       "delete": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "delay", 
+            "name": "delay",
             "type": "number",
             "format": "double"
           }
-        ], 
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "A delayed response."
           }
-        }, 
+        },
         "summary": "Returns a delayed response.",
         "tags": [
           "Dynamic data"
         ]
-      }, 
+      },
       "get": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "delay", 
+            "name": "delay",
             "type": "number",
             "format": "double"
           }
-        ], 
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "A delayed response."
           }
-        }, 
+        },
         "summary": "Returns a delayed response.",
         "tags": [
           "Dynamic data"
         ]
-      }, 
+      },
       "patch": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "delay", 
+            "name": "delay",
             "type": "number",
             "format": "double"
           }
-        ], 
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "A delayed response."
           }
-        }, 
+        },
         "summary": "Returns a delayed response.",
         "tags": [
           "Dynamic data"
         ]
-      }, 
+      },
       "post": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "delay", 
+            "name": "delay",
             "type": "number",
             "format": "double"
           }
-        ], 
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "A delayed response."
           }
-        }, 
+        },
         "summary": "Returns a delayed response.",
         "tags": [
           "Dynamic data"
         ]
-      }, 
+      },
       "put": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "delay", 
+            "name": "delay",
             "type": "number",
             "format": "double"
           }
-        ], 
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "A delayed response."
           }
-        }, 
+        },
         "summary": "Returns a delayed response.",
         "tags": [
           "Dynamic data"
@@ -600,50 +1574,50 @@
       "delete": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "The request's DELETE parameters."
           }
-        }, 
-        "summary": "The request's DELETE parameters.", 
+        },
+        "summary": "The request's DELETE parameters.",
         "tags": [
           "HTTP Methods"
         ]
       }
-    }, 
+    },
     "/deny": {
       "get": {
         "produces": [
           "text/plain"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Denied message"
           }
-        }, 
-        "summary": "Returns page denied by robots.txt rules.", 
+        },
+        "summary": "Returns page denied by robots.txt rules.",
         "tags": [
           "Response formats"
         ]
       }
-    }, 
+    },
     "/encoding/utf8": {
       "get": {
         "produces": [
           "text/html"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Encoded UTF-8 content."
           }
-        }, 
-        "summary": "Returns a UTF-8 encoded body.", 
+        },
+        "summary": "Returns a UTF-8 encoded body.",
         "tags": [
           "Response formats"
         ]
       }
-    }, 
+    },
     "/etag/{etag}": {
       "parameters": [
         {
@@ -656,44 +1630,44 @@
       "get": {
         "parameters": [
           {
-            "in": "header", 
+            "in": "header",
             "name": "If-None-Match",
             "type": "string"
           },
           {
-            "in": "header", 
+            "in": "header",
             "name": "If-Match",
             "type": "string"
           }
-        ], 
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Normal response"
-          }, 
+          },
           "412": {
             "description": "match"
           }
-        }, 
-        "summary": "Assumes the resource has the given etag and responds to If-None-Match and If-Match headers appropriately.", 
+        },
+        "summary": "Assumes the resource has the given etag and responds to If-None-Match and If-Match headers appropriately.",
         "tags": [
           "Response inspection"
         ]
       }
-    }, 
+    },
     "/get": {
       "get": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "The request's query parameters."
           }
-        }, 
-        "summary": "The request's query parameters.", 
+        },
+        "summary": "The request's query parameters.",
         "tags": [
           "HTTP Methods"
         ]
@@ -703,83 +1677,83 @@
       "get": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "GZip-encoded data."
           }
-        }, 
-        "summary": "Returns GZip-encoded data.", 
+        },
+        "summary": "Returns GZip-encoded data.",
         "tags": [
           "Response formats"
         ]
       }
-    }, 
+    },
     "/headers": {
       "get": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "The request's headers."
           }
-        }, 
-        "summary": "Return the incoming request's HTTP headers.", 
+        },
+        "summary": "Return the incoming request's HTTP headers.",
         "tags": [
           "Request inspection"
         ]
       }
-    }, 
+    },
     "/hidden-basic-auth/{user}/{passwd}": {
       "get": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "user", 
+            "name": "user",
             "type": "string"
-          }, 
+          },
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "passwd", 
+            "name": "passwd",
             "type": "string"
           }
-        ], 
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Sucessful authentication."
-          }, 
+          },
           "404": {
             "description": "Unsuccessful authentication."
           }
-        }, 
-        "summary": "Prompts the user for authorization using HTTP Basic Auth.", 
+        },
+        "summary": "Prompts the user for authorization using HTTP Basic Auth.",
         "tags": [
           "Auth"
         ]
       }
-    }, 
+    },
     "/html": {
       "get": {
         "produces": [
           "text/html"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "An HTML page."
           }
-        }, 
-        "summary": "Returns a simple HTML document.", 
+        },
+        "summary": "Returns a simple HTML document.",
         "tags": [
           "Response formats"
         ]
       }
-    }, 
+    },
     "/image": {
       "get": {
         "parameters": [
@@ -790,149 +1764,149 @@
           }
         ],
         "produces": [
-          "image/webp", 
-          "image/svg+xml", 
-          "image/jpeg", 
-          "image/png", 
+          "image/webp",
+          "image/svg+xml",
+          "image/jpeg",
+          "image/png",
           "image/*"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "An image."
           }
-        }, 
-        "summary": "Returns a simple image of the type suggest by the Accept header.", 
+        },
+        "summary": "Returns a simple image of the type suggest by the Accept header.",
         "tags": [
           "Images"
         ]
       }
-    }, 
+    },
     "/image/jpeg": {
       "get": {
         "produces": [
           "image/jpeg"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "A JPEG image."
           }
-        }, 
-        "summary": "Returns a simple JPEG image.", 
+        },
+        "summary": "Returns a simple JPEG image.",
         "tags": [
           "Images"
         ]
       }
-    }, 
+    },
     "/image/png": {
       "get": {
         "produces": [
           "image/png"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "A PNG image."
           }
-        }, 
-        "summary": "Returns a simple PNG image.", 
+        },
+        "summary": "Returns a simple PNG image.",
         "tags": [
           "Images"
         ]
       }
-    }, 
+    },
     "/image/svg": {
       "get": {
         "produces": [
           "image/svg+xml"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "An SVG image."
           }
-        }, 
-        "summary": "Returns a simple SVG image.", 
+        },
+        "summary": "Returns a simple SVG image.",
         "tags": [
           "Images"
         ]
       }
-    }, 
+    },
     "/image/webp": {
       "get": {
         "produces": [
           "image/webp"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "A WEBP image."
           }
-        }, 
-        "summary": "Returns a simple WEBP image.", 
+        },
+        "summary": "Returns a simple WEBP image.",
         "tags": [
           "Images"
         ]
       }
-    }, 
+    },
     "/ip": {
       "get": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "The Requester's IP Address."
           }
-        }, 
-        "summary": "Returns the requester's IP Address.", 
+        },
+        "summary": "Returns the requester's IP Address.",
         "tags": [
           "Request inspection"
         ]
       }
-    }, 
+    },
     "/json": {
       "get": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "An JSON document."
           }
-        }, 
-        "summary": "Returns a simple JSON document.", 
+        },
+        "summary": "Returns a simple JSON document.",
         "tags": [
           "Response formats"
         ]
       }
-    }, 
+    },
     "/links/{n}/{offset}": {
       "get": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "n", 
+            "name": "n",
             "type": "integer"
-          }, 
+          },
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "offset", 
+            "name": "offset",
             "type": "integer"
           }
-        ], 
+        ],
         "produces": [
           "text/html"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "HTML links."
           }
-        }, 
-        "summary": "Generate a page containing n links to other pages which do the same.", 
+        },
+        "summary": "Generate a page containing n links to other pages which do the same.",
         "tags": [
           "Dynamic data"
         ]
       }
-    }, 
+    },
     "/links/{n}": {
       "get": {
         "parameters": [
@@ -961,170 +1935,170 @@
       "patch": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "The request's PATCH parameters."
           }
-        }, 
-        "summary": "The request's PATCH parameters.", 
+        },
+        "summary": "The request's PATCH parameters.",
         "tags": [
           "HTTP Methods"
         ]
       }
-    }, 
+    },
     "/post": {
       "post": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "The request's POST parameters."
           }
-        }, 
-        "summary": "The request's POST parameters.", 
+        },
+        "summary": "The request's POST parameters.",
         "tags": [
           "HTTP Methods"
         ]
       }
-    }, 
+    },
     "/put": {
       "put": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "The request's PUT parameters."
           }
-        }, 
-        "summary": "The request's PUT parameters.", 
+        },
+        "summary": "The request's PUT parameters.",
         "tags": [
           "HTTP Methods"
         ]
       }
-    }, 
+    },
     "/redirect-to": {
       "delete": {
         "produces": [
           "text/html"
-        ], 
+        ],
         "responses": {
           "302": {
             "description": "A redirection."
           }
-        }, 
-        "summary": "302/3XX Redirects to the given URL.", 
+        },
+        "summary": "302/3XX Redirects to the given URL.",
         "tags": [
           "Redirects"
         ]
-      }, 
+      },
       "get": {
         "parameters": [
           {
-            "in": "query", 
-            "name": "url", 
-            "required": true, 
+            "in": "query",
+            "name": "url",
+            "required": true,
             "type": "string"
-          }, 
+          },
           {
-            "in": "query", 
-            "name": "status_code", 
+            "in": "query",
+            "name": "status_code",
             "type": "integer"
           }
-        ], 
+        ],
         "produces": [
           "text/html"
-        ], 
+        ],
         "responses": {
           "302": {
             "description": "A redirection."
           }
-        }, 
-        "summary": "302/3XX Redirects to the given URL.", 
+        },
+        "summary": "302/3XX Redirects to the given URL.",
         "tags": [
           "Redirects"
         ]
-      }, 
+      },
       "patch": {
         "produces": [
           "text/html"
-        ], 
+        ],
         "responses": {
           "302": {
             "description": "A redirection."
           }
-        }, 
-        "summary": "302/3XX Redirects to the given URL.", 
+        },
+        "summary": "302/3XX Redirects to the given URL.",
         "tags": [
           "Redirects"
         ]
-      }, 
+      },
       "post": {
         "parameters": [
           {
-            "in": "formData", 
-            "name": "url", 
-            "required": true, 
+            "in": "formData",
+            "name": "url",
+            "required": true,
             "type": "string"
-          }, 
+          },
           {
-            "in": "formData", 
-            "name": "status_code", 
-            "required": false, 
+            "in": "formData",
+            "name": "status_code",
+            "required": false,
             "type": "integer"
           }
-        ], 
+        ],
         "produces": [
           "text/html"
-        ], 
+        ],
         "responses": {
           "302": {
             "description": "A redirection."
           }
-        }, 
-        "summary": "302/3XX Redirects to the given URL.", 
+        },
+        "summary": "302/3XX Redirects to the given URL.",
         "tags": [
           "Redirects"
         ]
-      }, 
+      },
       "put": {
         "parameters": [
           {
-            "in": "formData", 
-            "name": "url", 
-            "required": true, 
+            "in": "formData",
+            "name": "url",
+            "required": true,
             "type": "string"
-          }, 
+          },
           {
-            "in": "formData", 
-            "name": "status_code", 
-            "required": false, 
+            "in": "formData",
+            "name": "status_code",
+            "required": false,
             "type": "integer"
           }
-        ], 
+        ],
         "produces": [
           "text/html"
-        ], 
+        ],
         "responses": {
           "302": {
             "description": "A redirection."
           }
-        }, 
-        "summary": "302/3XX Redirects to the given URL.", 
+        },
+        "summary": "302/3XX Redirects to the given URL.",
         "tags": [
           "Redirects"
         ]
       }
-    }, 
+    },
     "/redirect/{n}": {
       "get": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "n", 
+            "name": "n",
             "type": "integer"
           },
           {
@@ -1132,45 +2106,45 @@
             "name": "absolute",
             "type": "boolean"
           }
-        ], 
+        ],
         "produces": [
           "text/html"
-        ], 
+        ],
         "responses": {
           "302": {
             "description": "A redirection."
           }
-        }, 
-        "summary": "302 Redirects n times.", 
+        },
+        "summary": "302 Redirects n times.",
         "tags": [
           "Redirects"
         ]
       }
-    }, 
+    },
     "/relative-redirect/{n}": {
       "get": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "n", 
+            "name": "n",
             "type": "integer"
           }
-        ], 
+        ],
         "produces": [
           "text/html"
-        ], 
+        ],
         "responses": {
           "302": {
             "description": "A redirection."
           }
-        }, 
-        "summary": "Relatively 302 Redirects n times.", 
+        },
+        "summary": "Relatively 302 Redirects n times.",
         "tags": [
           "Redirects"
         ]
       }
-    }, 
+    },
     "/response-headers": {
       "get": {
         "description": "Accepts arbitrary query parameters as response headers.",
@@ -1183,17 +2157,17 @@
         ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Response headers"
           }
-        }, 
-        "summary": "Returns a set of response headers from the query string.", 
+        },
+        "summary": "Returns a set of response headers from the query string.",
         "tags": [
           "Response inspection"
         ]
-      }, 
+      },
       "post": {
         "description": "Accepts arbitrary query parameters as response headers.",
         "parameters": [
@@ -1205,273 +2179,273 @@
         ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Response headers"
           }
-        }, 
-        "summary": "Returns a set of response headers from the query string.", 
+        },
+        "summary": "Returns a set of response headers from the query string.",
         "tags": [
           "Response inspection"
         ]
       }
-    }, 
+    },
     "/robots.txt": {
       "get": {
         "produces": [
           "text/plain"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Robots file"
           }
-        }, 
-        "summary": "Returns some robots.txt rules.", 
+        },
+        "summary": "Returns some robots.txt rules.",
         "tags": [
           "Response formats"
         ]
       }
-    }, 
+    },
     "/status/{codes}": {
       "delete": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
             "name": "codes",
             "type": "string"
           }
-        ], 
+        ],
         "produces": [
           "text/plain"
-        ], 
+        ],
         "responses": {
           "100": {
             "description": "Informational responses"
-          }, 
+          },
           "200": {
             "description": "Success"
-          }, 
+          },
           "300": {
             "description": "Redirection"
-          }, 
+          },
           "400": {
             "description": "Client Errors"
-          }, 
+          },
           "500": {
             "description": "Server Errors"
           }
-        }, 
-        "summary": "Return status code or random status code if more than one are given", 
+        },
+        "summary": "Return status code or random status code if more than one are given",
         "tags": [
           "Status codes"
         ]
-      }, 
+      },
       "get": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
             "name": "codes",
             "type": "string"
           }
-        ], 
+        ],
         "produces": [
           "text/plain"
-        ], 
+        ],
         "responses": {
           "100": {
             "description": "Informational responses"
-          }, 
+          },
           "200": {
             "description": "Success"
-          }, 
+          },
           "300": {
             "description": "Redirection"
-          }, 
+          },
           "400": {
             "description": "Client Errors"
-          }, 
+          },
           "500": {
             "description": "Server Errors"
           }
-        }, 
-        "summary": "Return status code or random status code if more than one are given", 
+        },
+        "summary": "Return status code or random status code if more than one are given",
         "tags": [
           "Status codes"
         ]
-      }, 
+      },
       "patch": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
             "name": "codes",
             "type": "string"
           }
-        ], 
+        ],
         "produces": [
           "text/plain"
-        ], 
+        ],
         "responses": {
           "100": {
             "description": "Informational responses"
-          }, 
+          },
           "200": {
             "description": "Success"
-          }, 
+          },
           "300": {
             "description": "Redirection"
-          }, 
+          },
           "400": {
             "description": "Client Errors"
-          }, 
+          },
           "500": {
             "description": "Server Errors"
           }
-        }, 
-        "summary": "Return status code or random status code if more than one are given", 
+        },
+        "summary": "Return status code or random status code if more than one are given",
         "tags": [
           "Status codes"
         ]
-      }, 
+      },
       "post": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
             "name": "codes",
             "type": "string"
           }
-        ], 
+        ],
         "produces": [
           "text/plain"
-        ], 
+        ],
         "responses": {
           "100": {
             "description": "Informational responses"
-          }, 
+          },
           "200": {
             "description": "Success"
-          }, 
+          },
           "300": {
             "description": "Redirection"
-          }, 
+          },
           "400": {
             "description": "Client Errors"
-          }, 
+          },
           "500": {
             "description": "Server Errors"
           }
-        }, 
-        "summary": "Return status code or random status code if more than one are given", 
+        },
+        "summary": "Return status code or random status code if more than one are given",
         "tags": [
           "Status codes"
         ]
-      }, 
+      },
       "put": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
             "name": "codes",
             "type": "string"
           }
-        ], 
+        ],
         "produces": [
           "text/plain"
-        ], 
+        ],
         "responses": {
           "100": {
             "description": "Informational responses"
-          }, 
+          },
           "200": {
             "description": "Success"
-          }, 
+          },
           "300": {
             "description": "Redirection"
-          }, 
+          },
           "400": {
             "description": "Client Errors"
-          }, 
+          },
           "500": {
             "description": "Server Errors"
           }
-        }, 
-        "summary": "Return status code or random status code if more than one are given", 
+        },
+        "summary": "Return status code or random status code if more than one are given",
         "tags": [
           "Status codes"
         ]
       }
-    }, 
+    },
     "/user-agent": {
       "get": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "The request's User-Agent header."
           }
-        }, 
-        "summary": "Return the incoming requests's User-Agent header.", 
+        },
+        "summary": "Return the incoming requests's User-Agent header.",
         "tags": [
           "Request inspection"
         ]
       }
-    }, 
+    },
     "/uuid": {
       "get": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "A UUID4."
           }
-        }, 
-        "summary": "Return a UUID4.", 
+        },
+        "summary": "Return a UUID4.",
         "tags": [
           "Dynamic data"
         ]
       }
-    }, 
+    },
     "/uuid/{n}": {
       "get": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "n", 
+            "name": "n",
             "type": "integer"
           }
         ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "A UUID4."
           }
-        }, 
-        "summary": "Return a UUID4.", 
+        },
+        "summary": "Return a UUID4.",
         "tags": [
           "Dynamic data"
         ]
       }
-    }, 
+    },
     "/xml": {
       "get": {
         "produces": [
           "application/xml"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "An XML document."
           }
-        }, 
-        "summary": "Returns a simple XML document.", 
+        },
+        "summary": "Returns a simple XML document.",
         "tags": [
           "Response formats"
         ]
@@ -1481,66 +2455,66 @@
       "get": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
             "description": "Zstd-encoded data."
           }
-        }, 
-        "summary": "Returns Zstd-encoded data.", 
+        },
+        "summary": "Returns Zstd-encoded data.",
         "tags": [
           "Response formats"
         ]
       }
     }
-  }, 
+  },
   "schemes": [
     "http"
-  ], 
-  "swagger": "2.0", 
+  ],
+  "swagger": "2.0",
   "tags": [
     {
-      "description": "Testing different HTTP verbs", 
+      "description": "Testing different HTTP verbs",
       "name": "HTTP Methods"
-    }, 
+    },
     {
-      "description": "Auth methods", 
+      "description": "Auth methods",
       "name": "Auth"
-    }, 
+    },
     {
-      "description": "Generates responses with given status code", 
+      "description": "Generates responses with given status code",
       "name": "Status codes"
-    }, 
+    },
     {
-      "description": "Inspect the request data", 
+      "description": "Inspect the request data",
       "name": "Request inspection"
-    }, 
+    },
     {
-      "description": "Inspect the response data like caching and headers", 
+      "description": "Inspect the response data like caching and headers",
       "name": "Response inspection"
-    }, 
+    },
     {
-      "description": "Returns responses in different data formats", 
+      "description": "Returns responses in different data formats",
       "name": "Response formats"
-    }, 
+    },
     {
-      "description": "Generates random and dynamic data", 
+      "description": "Generates random and dynamic data",
       "name": "Dynamic data"
-    }, 
+    },
     {
-      "description": "Creates, reads and deletes Cookies", 
+      "description": "Creates, reads and deletes Cookies",
       "name": "Cookies"
-    }, 
+    },
     {
-      "description": "Returns different image formats", 
+      "description": "Returns different image formats",
       "name": "Images"
-    }, 
+    },
     {
-      "description": "Returns different redirect responses", 
+      "description": "Returns different redirect responses",
       "name": "Redirects"
-    }, 
+    },
     {
-      "description": "Returns anything that is passed to request", 
+      "description": "Returns anything that is passed to request",
       "name": "Anything"
     }
   ]

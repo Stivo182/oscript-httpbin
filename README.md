@@ -46,6 +46,13 @@ httpbin run
 | `-p`, `--port` | TCP-порт сервиса | `3333` |
 | `-r`, `--routes` | Путь к файлу или каталогу с пользовательскими контроллерами | |
 
+#### Настройки:
+
+| Настройка | Переменная среды | По умолчанию | Описание |
+| --- | --- | --- | --- |
+| `httpbin.limits.bytes` | `HTTPBIN_LIMITS_BYTES` | 1 МиБ | Максимальный объем генерируемых данных в байтах для `/bytes`, `/stream-bytes`, `/range` и `/drip`. |
+| `httpbin.limits.seconds` | `HTTPBIN_LIMITS_SECONDS` | 10 с | Максимальная заданная задержка в секундах для `/delay`, `/range` и `/drip`. |
+
 ### Тестирование через [OneUnit](https://github.com/sfaqer/OneUnit) <a name="testing-oneunit"></a>
 
 ``` bsl

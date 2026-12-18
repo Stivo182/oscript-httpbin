@@ -50,7 +50,7 @@ httpbin run
 
 | Настройка | Переменная среды | По умолчанию | Описание |
 | --- | --- | --- | --- |
-| `httpbin.limits.bytes` | `HTTPBIN_LIMITS_BYTES` | 1 МиБ | Максимальный объем генерируемых данных в байтах для `/bytes`, `/stream-bytes`, `/range` и `/drip`. |
+| `httpbin.limits.bytes` | `HTTPBIN_LIMITS_BYTES` | 100 КиБ, для `/drip` 10 МиБ | Общий предел для `/bytes`, `/stream-bytes`, `/range` и `/drip`, если задан явно. |
 | `httpbin.limits.seconds` | `HTTPBIN_LIMITS_SECONDS` | 10 с | Предел задержки для `/delay`, `/range` и `/drip`. |
 
 ### Тестирование через [OneUnit](https://github.com/sfaqer/OneUnit) <a name="testing-oneunit"></a>
@@ -453,6 +453,7 @@ curl http://127.0.0.1:3333/order/add
 | `/delete` | ✅ | ✅ |
 | `/anything` | ✅ | ✅ |
 | `/anything/:anything` | ✅ | ✅ |
+| `/dump/request` | ✅ | ✅ |
 | `/base64/:value` | ✅ | ✅ |
 | `/encoding/utf8` | ✅ | ✅ |
 | `/gzip` | ✅ | ✅ |
@@ -473,6 +474,7 @@ curl http://127.0.0.1:3333/order/add
 | `/basic-auth/:user/:passwd` | ✅ | ✅ |
 | `/hidden-basic-auth/:user/:passwd` | ✅ | ✅ |
 | `/digest-auth/:qop/:user/:passwd/:algorithm` | ✅ | ✅ |
+| `/digest-auth/:qop/:user/:passwd/:algorithm/:stale_after` | ✅ | ✅ |
 | `/digest-auth/:qop/:user/:passwd` | ✅ | ✅ |
 | `/bearer` | ✅ | ✅ |
 | `/stream/:n` | ✅ | ✅ |

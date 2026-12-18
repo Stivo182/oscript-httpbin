@@ -435,6 +435,230 @@
         }
       }
     },
+    "/digest-auth/{qop}/{user}/{passwd}/{algorithm}/{stale_after}": {
+      "parameters": [
+        {
+          "name": "qop",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Режимы auth, auth-int или none. Для остальных значений сервер предлагает auth и auth-int."
+        },
+        {
+          "name": "user",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "passwd",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "algorithm",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "default": "MD5",
+          "description": "MD5, SHA-256 или SHA-512. Для остальных значений используется MD5."
+        },
+        {
+          "name": "require-cookie",
+          "in": "query",
+          "type": "boolean",
+          "default": false,
+          "description": "Требует, чтобы клиент вернул cookie, полученную в ответе с запросом аутентификации Digest."
+        },
+        {
+          "in": "path",
+          "name": "stale_after",
+          "required": true,
+          "type": "string",
+          "description": "Число успешных запросов до выдачи нового nonce либо never."
+        }
+      ],
+      "get": {
+        "summary": "Запрашивает и проверяет аутентификацию HTTP Digest.",
+        "tags": [
+          "Auth"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Аутентификация прошла успешно.",
+            "headers": {
+              "Set-Cookie": {
+                "type": "string"
+              }
+            },
+            "schema": {
+              "type": "object",
+              "required": [
+                "authenticated",
+                "authorized",
+                "user"
+              ],
+              "properties": {
+                "authenticated": {
+                  "type": "boolean"
+                },
+                "authorized": {
+                  "type": "boolean"
+                },
+                "user": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Сервер запрашивает аутентификацию Digest.",
+            "headers": {
+              "WWW-Authenticate": {
+                "type": "string"
+              },
+              "Set-Cookie": {
+                "type": "string"
+              }
+            }
+          },
+          "403": {
+            "description": "Cookie, выданная при запросе аутентификации, отсутствует или имеет неверное значение."
+          }
+        },
+        "description": "Маршрут также поддерживает TRACE. В режиме auth-int при вычислении ответа Digest используется хеш исходного тела запроса."
+      },
+      "head": {
+        "summary": "Возвращает статус и заголовки без тела.",
+        "tags": [
+          "Auth"
+        ],
+        "responses": {
+          "200": {
+            "description": "Аутентификация прошла успешно.",
+            "headers": {
+              "Set-Cookie": {
+                "type": "string"
+              }
+            }
+          },
+          "401": {
+            "description": "Сервер запрашивает аутентификацию Digest.",
+            "headers": {
+              "WWW-Authenticate": {
+                "type": "string"
+              },
+              "Set-Cookie": {
+                "type": "string"
+              }
+            }
+          },
+          "403": {
+            "description": "Cookie, выданная при запросе аутентификации, отсутствует или имеет неверное значение."
+          }
+        }
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "responses": {
+          "200": {
+            "description": "Пустой ответ.",
+            "headers": {
+              "Allow": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      },
+      "post": {
+        "summary": "Запрашивает и проверяет аутентификацию HTTP Digest.",
+        "tags": [
+          "Auth"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/200"
+          },
+          "401": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/401"
+          },
+          "403": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/403"
+          }
+        }
+      },
+      "put": {
+        "summary": "Запрашивает и проверяет аутентификацию HTTP Digest.",
+        "tags": [
+          "Auth"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/200"
+          },
+          "401": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/401"
+          },
+          "403": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/403"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Запрашивает и проверяет аутентификацию HTTP Digest.",
+        "tags": [
+          "Auth"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/200"
+          },
+          "401": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/401"
+          },
+          "403": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/403"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Запрашивает и проверяет аутентификацию HTTP Digest.",
+        "tags": [
+          "Auth"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/200"
+          },
+          "401": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/401"
+          },
+          "403": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/403"
+          }
+        }
+      }
+    },
     "/stream/{n}": {
       "parameters": [
         {
@@ -443,7 +667,7 @@
           "required": true,
           "type": "integer",
           "minimum": 0,
-          "maximum": 100
+          "description": "Число строк. Ответ содержит не более 100 строк."
         }
       ],
       "get": {
@@ -531,7 +755,7 @@
           "required": true,
           "type": "integer",
           "minimum": 0,
-          "description": "Количество байтов. Настраиваемый предел по умолчанию — 1 048 576 байт."
+          "description": "Число байтов. Ответ ограничен 100 КиБ по умолчанию."
         },
         {
           "name": "seed",
@@ -633,7 +857,7 @@
           "required": true,
           "type": "integer",
           "minimum": 1,
-          "description": "Количество байтов. Настраиваемый предел по умолчанию — 1 048 576 байт."
+          "description": "Размер ресурса. Допустимо от 1 байта до 100 КиБ по умолчанию."
         },
         {
           "name": "Range",
@@ -730,7 +954,7 @@
             }
           },
           "404": {
-            "description": "Сегмент пути с количеством должен состоять из десятичных цифр."
+            "description": "Размер ресурса вне допустимого диапазона."
           },
           "416": {
             "description": "Диапазон задан неверно или выходит за границы ресурса.",
@@ -796,7 +1020,7 @@
             "description": "Недопустимое значение параметра."
           },
           "404": {
-            "description": "Сегмент пути с количеством должен состоять из десятичных цифр."
+            "description": "Размер ресурса вне допустимого диапазона."
           },
           "416": {
             "description": "Диапазон задан неверно или выходит за границы ресурса.",
@@ -1616,7 +1840,7 @@
             "name": "n",
             "type": "integer",
             "minimum": 0,
-            "description": "Количество байтов. Настраиваемый предел по умолчанию — 1 048 576 байт."
+            "description": "Число байтов. Ответ ограничен 100 КиБ по умолчанию."
           },
           {
             "in": "query",
@@ -1653,7 +1877,7 @@
             "name": "n",
             "type": "integer",
             "minimum": 0,
-            "description": "Количество байтов. Настраиваемый предел по умолчанию — 1 048 576 байт."
+            "description": "Число байтов. Ответ ограничен 100 КиБ по умолчанию."
           },
           {
             "in": "query",
@@ -1694,7 +1918,8 @@
             "in": "path",
             "required": true,
             "name": "n",
-            "type": "integer"
+            "type": "integer",
+            "description": "Число байтов. Ответ ограничен 100 КиБ по умолчанию."
           }
         ]
       }
@@ -1885,11 +2110,39 @@
             "name": "name",
             "type": "string",
             "description": "Пример параметра строки запроса для cookie с именем name."
+          },
+          {
+            "in": "query",
+            "name": "attr[Domain]",
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "attr[Path]",
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "attr[HttpOnly]",
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "attr[SameSite]",
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "attr[Secure]",
+            "type": "string"
           }
         ],
         "responses": {
           "302": {
             "$ref": "#/responses/CookieRedirect"
+          },
+          "400": {
+            "description": "Недопустимое имя cookie или значение Domain."
           }
         },
         "summary": "Удаляет указанные в строке запроса cookie и перенаправляет на их список.",
@@ -1905,11 +2158,39 @@
             "name": "name",
             "type": "string",
             "description": "Пример параметра строки запроса для cookie с именем name."
+          },
+          {
+            "in": "query",
+            "name": "attr[Domain]",
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "attr[Path]",
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "attr[HttpOnly]",
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "attr[SameSite]",
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "attr[Secure]",
+            "type": "string"
           }
         ],
         "responses": {
           "302": {
             "$ref": "#/responses/CookieRedirect"
+          },
+          "400": {
+            "description": "Недопустимое имя cookie или значение Domain."
           }
         },
         "summary": "Возвращает заголовки ответа на GET.",
@@ -1938,11 +2219,39 @@
             "name": "name",
             "type": "string",
             "description": "Пример параметра строки запроса для cookie с именем name."
+          },
+          {
+            "in": "query",
+            "name": "attr[Domain]",
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "attr[Path]",
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "attr[HttpOnly]",
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "attr[SameSite]",
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "attr[Secure]",
+            "type": "string"
           }
         ],
         "responses": {
           "302": {
             "$ref": "#/responses/CookieRedirect"
+          },
+          "400": {
+            "description": "Недопустимое имя cookie или значение Domain."
           }
         },
         "summary": "Устанавливает cookie из строки запроса и перенаправляет на их список.",
@@ -1958,11 +2267,39 @@
             "name": "name",
             "type": "string",
             "description": "Пример параметра строки запроса для cookie с именем name."
+          },
+          {
+            "in": "query",
+            "name": "attr[Domain]",
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "attr[Path]",
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "attr[HttpOnly]",
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "attr[SameSite]",
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "attr[Secure]",
+            "type": "string"
           }
         ],
         "responses": {
           "302": {
             "$ref": "#/responses/CookieRedirect"
+          },
+          "400": {
+            "description": "Недопустимое имя cookie или значение Domain."
           }
         },
         "summary": "Возвращает заголовки ответа на GET.",
@@ -2382,22 +2719,44 @@
             "schema": {
               "type": "string"
             }
+          },
+          "400": {
+            "description": "Недопустимый статус ответа с телом."
           }
         },
         "summary": "Возвращает демонстрационную страницу. Файл robots.txt запрещает роботам обходить этот путь.",
         "tags": [
           "Response formats"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "type": "integer",
+            "description": "Код ответа с телом от 200 до 599, кроме 204, 205 и 3xx."
+          }
         ]
       },
       "head": {
         "responses": {
           "200": {
             "description": "Ответ на HEAD не содержит тела."
+          },
+          "400": {
+            "description": "Недопустимый статус ответа с телом."
           }
         },
         "summary": "Возвращает заголовки ответа на GET.",
         "tags": [
           "Response formats"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "type": "integer",
+            "description": "Код ответа с телом от 200 до 599, кроме 204, 205 и 3xx."
+          }
         ]
       },
       "options": {
@@ -2412,6 +2771,106 @@
         }
       }
     },
+    "/dump/request": {
+      "get": {
+        "summary": "Возвращает текстовое представление HTTP-запроса.",
+        "tags": [
+          "Request inspection"
+        ],
+        "produces": [
+          "text/plain"
+        ],
+        "responses": {
+          "200": {
+            "description": "Строка запроса, заголовки и тело в формате HTTP."
+          }
+        }
+      },
+      "head": {
+        "summary": "Возвращает текстовое представление HTTP-запроса.",
+        "tags": [
+          "Request inspection"
+        ],
+        "produces": [
+          "text/plain"
+        ],
+        "responses": {
+          "200": {
+            "description": "Строка запроса, заголовки и тело в формате HTTP."
+          }
+        }
+      },
+      "post": {
+        "summary": "Возвращает текстовое представление HTTP-запроса.",
+        "tags": [
+          "Request inspection"
+        ],
+        "produces": [
+          "text/plain"
+        ],
+        "responses": {
+          "200": {
+            "description": "Строка запроса, заголовки и тело в формате HTTP."
+          }
+        }
+      },
+      "put": {
+        "summary": "Возвращает текстовое представление HTTP-запроса.",
+        "tags": [
+          "Request inspection"
+        ],
+        "produces": [
+          "text/plain"
+        ],
+        "responses": {
+          "200": {
+            "description": "Строка запроса, заголовки и тело в формате HTTP."
+          }
+        }
+      },
+      "patch": {
+        "summary": "Возвращает текстовое представление HTTP-запроса.",
+        "tags": [
+          "Request inspection"
+        ],
+        "produces": [
+          "text/plain"
+        ],
+        "responses": {
+          "200": {
+            "description": "Строка запроса, заголовки и тело в формате HTTP."
+          }
+        }
+      },
+      "delete": {
+        "summary": "Возвращает текстовое представление HTTP-запроса.",
+        "tags": [
+          "Request inspection"
+        ],
+        "produces": [
+          "text/plain"
+        ],
+        "responses": {
+          "200": {
+            "description": "Строка запроса, заголовки и тело в формате HTTP."
+          }
+        }
+      },
+      "options": {
+        "summary": "Возвращает текстовое представление HTTP-запроса.",
+        "tags": [
+          "Request inspection"
+        ],
+        "produces": [
+          "text/plain"
+        ],
+        "responses": {
+          "200": {
+            "description": "Строка запроса, заголовки и тело в формате HTTP."
+          }
+        }
+      }
+    },
     "/encoding/utf8": {
       "get": {
         "produces": [
@@ -2420,11 +2879,22 @@
         "responses": {
           "200": {
             "description": "Содержимое в кодировке UTF-8."
+          },
+          "400": {
+            "description": "Недопустимый статус ответа с телом."
           }
         },
         "summary": "Возвращает текст в кодировке UTF-8.",
         "tags": [
           "Response formats"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "type": "integer",
+            "description": "Код ответа с телом от 200 до 599, кроме 204, 205 и 3xx."
+          }
         ]
       },
       "head": {
@@ -2434,11 +2904,22 @@
         "responses": {
           "200": {
             "description": "Содержимое в кодировке UTF-8."
+          },
+          "400": {
+            "description": "Недопустимый статус ответа с телом."
           }
         },
         "summary": "Возвращает заголовки ответа на GET.",
         "tags": [
           "Response formats"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "type": "integer",
+            "description": "Код ответа с телом от 200 до 599, кроме 204, 205 и 3xx."
+          }
         ]
       },
       "options": {
@@ -2771,11 +3252,22 @@
         "responses": {
           "200": {
             "description": "Страница HTML."
+          },
+          "400": {
+            "description": "Недопустимый статус ответа с телом."
           }
         },
         "summary": "Возвращает демонстрационный документ HTML.",
         "tags": [
           "Response formats"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "type": "integer",
+            "description": "Код ответа с телом от 200 до 599, кроме 204, 205 и 3xx."
+          }
         ]
       },
       "head": {
@@ -2785,11 +3277,22 @@
         "responses": {
           "200": {
             "description": "Страница HTML."
+          },
+          "400": {
+            "description": "Недопустимый статус ответа с телом."
           }
         },
         "summary": "Возвращает заголовки ответа на GET.",
         "tags": [
           "Response formats"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "type": "integer",
+            "description": "Код ответа с телом от 200 до 599, кроме 204, 205 и 3xx."
+          }
         ]
       },
       "options": {
@@ -2812,6 +3315,12 @@
             "name": "Accept",
             "type": "string",
             "description": "Принимаемый тип изображения. Для image/* и допустимого */* сервер выбирает PNG."
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "type": "integer",
+            "description": "Код ответа с телом от 200 до 599, кроме 204, 205 и 3xx."
           }
         ],
         "produces": [
@@ -2830,6 +3339,9 @@
           },
           "406": {
             "$ref": "#/responses/NotAcceptable"
+          },
+          "400": {
+            "description": "Недопустимый статус ответа с телом."
           }
         },
         "summary": "Возвращает изображение в формате, выбранном по заголовку Accept.",
@@ -2844,6 +3356,12 @@
             "name": "Accept",
             "type": "string",
             "description": "Принимаемый тип изображения. Для image/* и допустимого */* сервер выбирает PNG."
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "type": "integer",
+            "description": "Код ответа с телом от 200 до 599, кроме 204, 205 и 3xx."
           }
         ],
         "produces": [
@@ -2859,6 +3377,9 @@
           },
           "406": {
             "$ref": "#/responses/NotAcceptableHeaders"
+          },
+          "400": {
+            "description": "Недопустимый статус ответа с телом."
           }
         },
         "summary": "Возвращает заголовки ответа на GET.",
@@ -2886,11 +3407,22 @@
         "responses": {
           "200": {
             "description": "Изображение JPEG."
+          },
+          "400": {
+            "description": "Недопустимый статус ответа с телом."
           }
         },
         "summary": "Возвращает изображение JPEG.",
         "tags": [
           "Images"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "type": "integer",
+            "description": "Код ответа с телом от 200 до 599, кроме 204, 205 и 3xx."
+          }
         ]
       },
       "head": {
@@ -2900,11 +3432,22 @@
         "responses": {
           "200": {
             "description": "Изображение JPEG."
+          },
+          "400": {
+            "description": "Недопустимый статус ответа с телом."
           }
         },
         "summary": "Возвращает заголовки ответа на GET.",
         "tags": [
           "Images"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "type": "integer",
+            "description": "Код ответа с телом от 200 до 599, кроме 204, 205 и 3xx."
+          }
         ]
       },
       "options": {
@@ -2927,11 +3470,22 @@
         "responses": {
           "200": {
             "description": "Изображение PNG."
+          },
+          "400": {
+            "description": "Недопустимый статус ответа с телом."
           }
         },
         "summary": "Возвращает изображение PNG.",
         "tags": [
           "Images"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "type": "integer",
+            "description": "Код ответа с телом от 200 до 599, кроме 204, 205 и 3xx."
+          }
         ]
       },
       "head": {
@@ -2941,11 +3495,22 @@
         "responses": {
           "200": {
             "description": "Изображение PNG."
+          },
+          "400": {
+            "description": "Недопустимый статус ответа с телом."
           }
         },
         "summary": "Возвращает заголовки ответа на GET.",
         "tags": [
           "Images"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "type": "integer",
+            "description": "Код ответа с телом от 200 до 599, кроме 204, 205 и 3xx."
+          }
         ]
       },
       "options": {
@@ -2968,11 +3533,22 @@
         "responses": {
           "200": {
             "description": "Изображение SVG."
+          },
+          "400": {
+            "description": "Недопустимый статус ответа с телом."
           }
         },
         "summary": "Возвращает изображение SVG.",
         "tags": [
           "Images"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "type": "integer",
+            "description": "Код ответа с телом от 200 до 599, кроме 204, 205 и 3xx."
+          }
         ]
       },
       "head": {
@@ -2982,11 +3558,22 @@
         "responses": {
           "200": {
             "description": "Изображение SVG."
+          },
+          "400": {
+            "description": "Недопустимый статус ответа с телом."
           }
         },
         "summary": "Возвращает заголовки ответа на GET.",
         "tags": [
           "Images"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "type": "integer",
+            "description": "Код ответа с телом от 200 до 599, кроме 204, 205 и 3xx."
+          }
         ]
       },
       "options": {
@@ -3009,11 +3596,22 @@
         "responses": {
           "200": {
             "description": "Изображение WebP."
+          },
+          "400": {
+            "description": "Недопустимый статус ответа с телом."
           }
         },
         "summary": "Возвращает изображение WebP.",
         "tags": [
           "Images"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "type": "integer",
+            "description": "Код ответа с телом от 200 до 599, кроме 204, 205 и 3xx."
+          }
         ]
       },
       "head": {
@@ -3023,11 +3621,22 @@
         "responses": {
           "200": {
             "description": "Изображение WebP."
+          },
+          "400": {
+            "description": "Недопустимый статус ответа с телом."
           }
         },
         "summary": "Возвращает заголовки ответа на GET.",
         "tags": [
           "Images"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "type": "integer",
+            "description": "Код ответа с телом от 200 до 599, кроме 204, 205 и 3xx."
+          }
         ]
       },
       "options": {
@@ -3140,11 +3749,22 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Недопустимый статус ответа с телом."
           }
         },
         "summary": "Возвращает демонстрационный документ JSON.",
         "tags": [
           "Response formats"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "type": "integer",
+            "description": "Код ответа с телом от 200 до 599, кроме 204, 205 и 3xx."
+          }
         ]
       },
       "head": {
@@ -3154,11 +3774,22 @@
         "responses": {
           "200": {
             "description": "Заголовки ответа с демонстрационным слайд-шоу. Ответ не содержит тела."
+          },
+          "400": {
+            "description": "Недопустимый статус ответа с телом."
           }
         },
         "summary": "Возвращает заголовки ответа на GET.",
         "tags": [
           "Response formats"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "type": "integer",
+            "description": "Код ответа с телом от 200 до 599, кроме 204, 205 и 3xx."
+          }
         ]
       },
       "options": {
@@ -3435,7 +4066,7 @@
           {
             "in": "formData",
             "name": "url",
-            "required": true,
+            "required": false,
             "type": "string",
             "description": "URL назначения."
           },
@@ -3444,9 +4075,9 @@
             "name": "status_code",
             "type": "integer",
             "minimum": 300,
-            "maximum": 308,
+            "maximum": 399,
             "default": 302,
-            "description": "Запрошенный код состояния. Для значений вне указанного диапазона используется 302."
+            "description": "Желаемый статус. Для целых чисел вне диапазона 300–399 используется 302."
           }
         ],
         "consumes": [
@@ -3482,13 +4113,14 @@
             "$ref": "#/responses/RedirectToLocation"
           },
           "400": {
-            "description": "Параметр url отсутствует или пуст."
+            "description": "Параметр url отсутствует, пуст, содержит неверный адрес или status_code задан неверно."
           }
         },
         "summary": "Перенаправляет на указанный URL.",
         "tags": [
           "Redirects"
-        ]
+        ],
+        "description": "Параметры строки запроса имеют приоритет над полями формы."
       },
       "get": {
         "parameters": [
@@ -3504,9 +4136,9 @@
             "name": "status_code",
             "type": "integer",
             "minimum": 300,
-            "maximum": 308,
+            "maximum": 399,
             "default": 302,
-            "description": "Запрошенный код состояния. Для значений вне указанного диапазона используется 302."
+            "description": "Желаемый статус. Для целых чисел вне диапазона 300–399 используется 302."
           }
         ],
         "responses": {
@@ -3538,7 +4170,7 @@
             "$ref": "#/responses/RedirectToLocation"
           },
           "400": {
-            "description": "Параметр url отсутствует или пуст."
+            "description": "Параметр url отсутствует, пуст, содержит неверный адрес или status_code задан неверно."
           }
         },
         "summary": "Перенаправляет на указанный URL.",
@@ -3551,7 +4183,7 @@
           {
             "in": "formData",
             "name": "url",
-            "required": true,
+            "required": false,
             "type": "string",
             "description": "URL назначения."
           },
@@ -3560,9 +4192,9 @@
             "name": "status_code",
             "type": "integer",
             "minimum": 300,
-            "maximum": 308,
+            "maximum": 399,
             "default": 302,
-            "description": "Запрошенный код состояния. Для значений вне указанного диапазона используется 302."
+            "description": "Желаемый статус. Для целых чисел вне диапазона 300–399 используется 302."
           }
         ],
         "consumes": [
@@ -3598,20 +4230,21 @@
             "$ref": "#/responses/RedirectToLocation"
           },
           "400": {
-            "description": "Параметр url отсутствует или пуст."
+            "description": "Параметр url отсутствует, пуст, содержит неверный адрес или status_code задан неверно."
           }
         },
         "summary": "Перенаправляет на указанный URL.",
         "tags": [
           "Redirects"
-        ]
+        ],
+        "description": "Параметры строки запроса имеют приоритет над полями формы."
       },
       "post": {
         "parameters": [
           {
             "in": "formData",
             "name": "url",
-            "required": true,
+            "required": false,
             "type": "string",
             "description": "URL назначения."
           },
@@ -3620,9 +4253,9 @@
             "name": "status_code",
             "type": "integer",
             "minimum": 300,
-            "maximum": 308,
+            "maximum": 399,
             "default": 302,
-            "description": "Запрошенный код состояния. Для значений вне указанного диапазона используется 302."
+            "description": "Желаемый статус. Для целых чисел вне диапазона 300–399 используется 302."
           }
         ],
         "consumes": [
@@ -3658,20 +4291,21 @@
             "$ref": "#/responses/RedirectToLocation"
           },
           "400": {
-            "description": "Параметр url отсутствует или пуст."
+            "description": "Параметр url отсутствует, пуст, содержит неверный адрес или status_code задан неверно."
           }
         },
         "summary": "Перенаправляет на указанный URL.",
         "tags": [
           "Redirects"
-        ]
+        ],
+        "description": "Параметры строки запроса имеют приоритет над полями формы."
       },
       "put": {
         "parameters": [
           {
             "in": "formData",
             "name": "url",
-            "required": true,
+            "required": false,
             "type": "string",
             "description": "URL назначения."
           },
@@ -3680,9 +4314,9 @@
             "name": "status_code",
             "type": "integer",
             "minimum": 300,
-            "maximum": 308,
+            "maximum": 399,
             "default": 302,
-            "description": "Запрошенный код состояния. Для значений вне указанного диапазона используется 302."
+            "description": "Желаемый статус. Для целых чисел вне диапазона 300–399 используется 302."
           }
         ],
         "consumes": [
@@ -3718,13 +4352,14 @@
             "$ref": "#/responses/RedirectToLocation"
           },
           "400": {
-            "description": "Параметр url отсутствует или пуст."
+            "description": "Параметр url отсутствует, пуст, содержит неверный адрес или status_code задан неверно."
           }
         },
         "summary": "Перенаправляет на указанный URL.",
         "tags": [
           "Redirects"
-        ]
+        ],
+        "description": "Параметры строки запроса имеют приоритет над полями формы."
       },
       "head": {
         "parameters": [
@@ -3740,9 +4375,9 @@
             "name": "status_code",
             "type": "integer",
             "minimum": 300,
-            "maximum": 308,
+            "maximum": 399,
             "default": 302,
-            "description": "Запрошенный код состояния. Для значений вне указанного диапазона используется 302."
+            "description": "Желаемый статус. Для целых чисел вне диапазона 300–399 используется 302."
           }
         ],
         "responses": {
@@ -3774,7 +4409,7 @@
             "$ref": "#/responses/RedirectToLocation"
           },
           "400": {
-            "description": "Параметр url отсутствует или пуст."
+            "description": "Параметр url отсутствует, пуст, содержит неверный адрес или status_code задан неверно."
           }
         },
         "summary": "Возвращает статус и заголовки перенаправления.",
@@ -3787,7 +4422,7 @@
           {
             "in": "formData",
             "name": "url",
-            "required": true,
+            "required": false,
             "type": "string",
             "description": "URL назначения."
           },
@@ -3796,9 +4431,9 @@
             "name": "status_code",
             "type": "integer",
             "minimum": 300,
-            "maximum": 308,
+            "maximum": 399,
             "default": 302,
-            "description": "Запрошенный код состояния. Для значений вне указанного диапазона используется 302."
+            "description": "Желаемый статус. Для целых чисел вне диапазона 300–399 используется 302."
           }
         ],
         "consumes": [
@@ -3834,13 +4469,14 @@
             "$ref": "#/responses/RedirectToLocation"
           },
           "400": {
-            "description": "Параметр url отсутствует или пуст."
+            "description": "Параметр url отсутствует, пуст, содержит неверный адрес или status_code задан неверно."
           }
         },
         "summary": "Перенаправляет на указанный URL.",
         "tags": [
           "Redirects"
-        ]
+        ],
+        "description": "Параметры строки запроса имеют приоритет над полями формы."
       }
     },
     "/redirect/{n}": {
@@ -3995,6 +4631,12 @@
             "in": "query",
             "name": "X-Test",
             "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "type": "integer",
+            "description": "Код ответа с телом от 200 до 599, кроме 204, 205 и 3xx."
           }
         ],
         "produces": [
@@ -4003,6 +4645,9 @@
         "responses": {
           "200": {
             "description": "Заголовки ответа."
+          },
+          "400": {
+            "description": "Недопустимый статус ответа с телом."
           }
         },
         "summary": "Формирует заголовки ответа из параметров строки запроса.",
@@ -4017,6 +4662,12 @@
             "in": "query",
             "name": "X-Test",
             "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "type": "integer",
+            "description": "Код ответа с телом от 200 до 599, кроме 204, 205 и 3xx."
           }
         ],
         "produces": [
@@ -4025,6 +4676,9 @@
         "responses": {
           "200": {
             "description": "Заголовки ответа."
+          },
+          "400": {
+            "description": "Недопустимый статус ответа с телом."
           }
         },
         "summary": "Формирует заголовки ответа из параметров строки запроса.",
@@ -4039,6 +4693,12 @@
             "in": "query",
             "name": "X-Test",
             "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "type": "integer",
+            "description": "Код ответа с телом от 200 до 599, кроме 204, 205 и 3xx."
           }
         ],
         "produces": [
@@ -4047,6 +4707,9 @@
         "responses": {
           "200": {
             "description": "Заголовки ответа."
+          },
+          "400": {
+            "description": "Недопустимый статус ответа с телом."
           }
         },
         "summary": "Возвращает заголовки ответа на GET.",
@@ -4074,11 +4737,22 @@
         "responses": {
           "200": {
             "description": "Файл robots.txt."
+          },
+          "400": {
+            "description": "Недопустимый статус ответа с телом."
           }
         },
         "summary": "Возвращает правила из robots.txt.",
         "tags": [
           "Response formats"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "type": "integer",
+            "description": "Код ответа с телом от 200 до 599, кроме 204, 205 и 3xx."
+          }
         ]
       },
       "head": {
@@ -4088,11 +4762,22 @@
         "responses": {
           "200": {
             "description": "Файл robots.txt."
+          },
+          "400": {
+            "description": "Недопустимый статус ответа с телом."
           }
         },
         "summary": "Возвращает заголовки ответа на GET.",
         "tags": [
           "Response formats"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "type": "integer",
+            "description": "Код ответа с телом от 200 до 599, кроме 204, 205 и 3xx."
+          }
         ]
       },
       "options": {
@@ -4461,11 +5146,22 @@
         "responses": {
           "200": {
             "description": "Документ XML."
+          },
+          "400": {
+            "description": "Недопустимый статус ответа с телом."
           }
         },
         "summary": "Возвращает демонстрационный документ XML.",
         "tags": [
           "Response formats"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "type": "integer",
+            "description": "Код ответа с телом от 200 до 599, кроме 204, 205 и 3xx."
+          }
         ]
       },
       "head": {
@@ -4475,11 +5171,22 @@
         "responses": {
           "200": {
             "description": "Документ XML."
+          },
+          "400": {
+            "description": "Недопустимый статус ответа с телом."
           }
         },
         "summary": "Возвращает заголовки ответа на GET.",
         "tags": [
           "Response formats"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "type": "integer",
+            "description": "Код ответа с телом от 200 до 599, кроме 204, 205 и 3xx."
+          }
         ]
       },
       "options": {
@@ -4651,7 +5358,7 @@
       "description": "Подходящий тип содержимого отсутствует. Ответ на HEAD не содержит тела."
     },
     "InvalidByteCountOrSeed": {
-      "description": "Недопустимое количество байтов или значение seed. Предел размера ответа по умолчанию — 1 МиБ.",
+      "description": "Недопустимое количество байтов или значение seed.",
       "schema": {
         "type": "object",
         "required": [

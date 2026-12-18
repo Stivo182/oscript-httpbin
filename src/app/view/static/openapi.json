@@ -1,110 +1,1200 @@
 {
   "info": {
-    "title": "oscript-httpbin", 
-    "description": "Cервис тестирования HTTP клиента разработанный на OneScript + WINOW", 
+    "title": "oscript-httpbin",
+    "description": "Сервис на OneScript и WINOW для тестирования HTTP-клиентов.",
     "contact": {
-      "email": "ivanovdmitry91@gmail.com", 
+      "email": "ivanovdmitry91@gmail.com",
       "url": "https://github.com/Stivo182/oscript-httpbin"
-    }, 
+    },
     "version": "3.0.0"
-  }, 
+  },
   "paths": {
+    "/digest-auth/{qop}/{user}/{passwd}": {
+      "parameters": [
+        {
+          "name": "qop",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Режимы auth, auth-int или none. Для остальных значений сервер предлагает auth и auth-int."
+        },
+        {
+          "name": "user",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "passwd",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "require-cookie",
+          "in": "query",
+          "type": "boolean",
+          "default": false,
+          "description": "Требует, чтобы клиент вернул cookie, полученную в ответе с запросом аутентификации Digest."
+        }
+      ],
+      "get": {
+        "summary": "Запрашивает и проверяет аутентификацию HTTP Digest.",
+        "tags": [
+          "Auth"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Аутентификация прошла успешно.",
+            "headers": {
+              "Set-Cookie": {
+                "type": "string"
+              }
+            },
+            "schema": {
+              "type": "object",
+              "required": [
+                "authenticated",
+                "authorized",
+                "user"
+              ],
+              "properties": {
+                "authenticated": {
+                  "type": "boolean"
+                },
+                "authorized": {
+                  "type": "boolean"
+                },
+                "user": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Сервер запрашивает аутентификацию Digest.",
+            "headers": {
+              "WWW-Authenticate": {
+                "type": "string"
+              },
+              "Set-Cookie": {
+                "type": "string"
+              }
+            }
+          },
+          "403": {
+            "description": "Cookie, выданная при запросе аутентификации, отсутствует или имеет неверное значение."
+          }
+        },
+        "description": "Маршрут также поддерживает TRACE. В режиме auth-int при вычислении ответа Digest используется хеш исходного тела запроса."
+      },
+      "head": {
+        "summary": "Возвращает статус и заголовки без тела.",
+        "tags": [
+          "Auth"
+        ],
+        "responses": {
+          "200": {
+            "description": "Аутентификация прошла успешно.",
+            "headers": {
+              "Set-Cookie": {
+                "type": "string"
+              }
+            }
+          },
+          "401": {
+            "description": "Сервер запрашивает аутентификацию Digest.",
+            "headers": {
+              "WWW-Authenticate": {
+                "type": "string"
+              },
+              "Set-Cookie": {
+                "type": "string"
+              }
+            }
+          },
+          "403": {
+            "description": "Cookie, выданная при запросе аутентификации, отсутствует или имеет неверное значение."
+          }
+        }
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "responses": {
+          "200": {
+            "description": "Пустой ответ.",
+            "headers": {
+              "Allow": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      },
+      "post": {
+        "summary": "Запрашивает и проверяет аутентификацию HTTP Digest.",
+        "tags": [
+          "Auth"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}/get/responses/200"
+          },
+          "401": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}/get/responses/401"
+          },
+          "403": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}/get/responses/403"
+          }
+        }
+      },
+      "put": {
+        "summary": "Запрашивает и проверяет аутентификацию HTTP Digest.",
+        "tags": [
+          "Auth"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}/get/responses/200"
+          },
+          "401": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}/get/responses/401"
+          },
+          "403": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}/get/responses/403"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Запрашивает и проверяет аутентификацию HTTP Digest.",
+        "tags": [
+          "Auth"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}/get/responses/200"
+          },
+          "401": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}/get/responses/401"
+          },
+          "403": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}/get/responses/403"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Запрашивает и проверяет аутентификацию HTTP Digest.",
+        "tags": [
+          "Auth"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}/get/responses/200"
+          },
+          "401": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}/get/responses/401"
+          },
+          "403": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}/get/responses/403"
+          }
+        }
+      }
+    },
+    "/digest-auth/{qop}/{user}/{passwd}/{algorithm}": {
+      "parameters": [
+        {
+          "name": "qop",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Режимы auth, auth-int или none. Для остальных значений сервер предлагает auth и auth-int."
+        },
+        {
+          "name": "user",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "passwd",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "algorithm",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "default": "MD5",
+          "description": "MD5, SHA-256 или SHA-512. Для остальных значений используется MD5."
+        },
+        {
+          "name": "require-cookie",
+          "in": "query",
+          "type": "boolean",
+          "default": false,
+          "description": "Требует, чтобы клиент вернул cookie, полученную в ответе с запросом аутентификации Digest."
+        }
+      ],
+      "get": {
+        "summary": "Запрашивает и проверяет аутентификацию HTTP Digest.",
+        "tags": [
+          "Auth"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Аутентификация прошла успешно.",
+            "headers": {
+              "Set-Cookie": {
+                "type": "string"
+              }
+            },
+            "schema": {
+              "type": "object",
+              "required": [
+                "authenticated",
+                "authorized",
+                "user"
+              ],
+              "properties": {
+                "authenticated": {
+                  "type": "boolean"
+                },
+                "authorized": {
+                  "type": "boolean"
+                },
+                "user": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Сервер запрашивает аутентификацию Digest.",
+            "headers": {
+              "WWW-Authenticate": {
+                "type": "string"
+              },
+              "Set-Cookie": {
+                "type": "string"
+              }
+            }
+          },
+          "403": {
+            "description": "Cookie, выданная при запросе аутентификации, отсутствует или имеет неверное значение."
+          }
+        },
+        "description": "Маршрут также поддерживает TRACE. В режиме auth-int при вычислении ответа Digest используется хеш исходного тела запроса."
+      },
+      "head": {
+        "summary": "Возвращает статус и заголовки без тела.",
+        "tags": [
+          "Auth"
+        ],
+        "responses": {
+          "200": {
+            "description": "Аутентификация прошла успешно.",
+            "headers": {
+              "Set-Cookie": {
+                "type": "string"
+              }
+            }
+          },
+          "401": {
+            "description": "Сервер запрашивает аутентификацию Digest.",
+            "headers": {
+              "WWW-Authenticate": {
+                "type": "string"
+              },
+              "Set-Cookie": {
+                "type": "string"
+              }
+            }
+          },
+          "403": {
+            "description": "Cookie, выданная при запросе аутентификации, отсутствует или имеет неверное значение."
+          }
+        }
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "responses": {
+          "200": {
+            "description": "Пустой ответ.",
+            "headers": {
+              "Allow": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      },
+      "post": {
+        "summary": "Запрашивает и проверяет аутентификацию HTTP Digest.",
+        "tags": [
+          "Auth"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/200"
+          },
+          "401": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/401"
+          },
+          "403": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/403"
+          }
+        }
+      },
+      "put": {
+        "summary": "Запрашивает и проверяет аутентификацию HTTP Digest.",
+        "tags": [
+          "Auth"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/200"
+          },
+          "401": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/401"
+          },
+          "403": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/403"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Запрашивает и проверяет аутентификацию HTTP Digest.",
+        "tags": [
+          "Auth"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/200"
+          },
+          "401": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/401"
+          },
+          "403": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/403"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Запрашивает и проверяет аутентификацию HTTP Digest.",
+        "tags": [
+          "Auth"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/200"
+          },
+          "401": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/401"
+          },
+          "403": {
+            "$ref": "#/paths/~1digest-auth~1{qop}~1{user}~1{passwd}~1{algorithm}/get/responses/403"
+          }
+        }
+      }
+    },
+    "/stream/{n}": {
+      "parameters": [
+        {
+          "name": "n",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      ],
+      "get": {
+        "summary": "Передает записи JSON потоком.",
+        "tags": [
+          "Dynamic data"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Каждая запись — объект JSON, за которым следует перевод строки LF.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          "400": {
+            "description": "Недопустимое значение параметра.",
+            "schema": {
+              "type": "object",
+              "required": [
+                "status_code",
+                "error",
+                "detail"
+              ],
+              "properties": {
+                "status_code": {
+                  "type": "integer"
+                },
+                "error": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Сегмент пути с количеством должен состоять из десятичных цифр."
+          }
+        },
+        "description": "Каждая запись содержит url, args, headers, origin и id. Нумерация id начинается с 0. Пустой поток не содержит записей."
+      },
+      "head": {
+        "summary": "Возвращает статус и заголовки без тела.",
+        "tags": [
+          "Dynamic data"
+        ],
+        "responses": {
+          "200": {
+            "description": "Каждая запись — объект JSON, за которым следует перевод строки LF."
+          },
+          "400": {
+            "description": "Недопустимое значение параметра."
+          },
+          "404": {
+            "description": "Сегмент пути с количеством должен состоять из десятичных цифр."
+          }
+        }
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "responses": {
+          "200": {
+            "description": "Пустой ответ.",
+            "headers": {
+              "Allow": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Dynamic data"
+        ]
+      }
+    },
+    "/stream-bytes/{n}": {
+      "parameters": [
+        {
+          "name": "n",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "minimum": 0,
+          "description": "Количество байтов. Настраиваемый предел по умолчанию — 1 048 576 байт."
+        },
+        {
+          "name": "seed",
+          "in": "query",
+          "type": "integer",
+          "description": "Целочисленное начальное значение генератора в десятичной записи. С тем же seed маршрут /bytes возвращает ту же последовательность."
+        },
+        {
+          "name": "chunk_size",
+          "in": "query",
+          "type": "integer",
+          "minimum": 1,
+          "default": 10240,
+          "description": "Максимальное количество байтов за одну запись в поток."
+        }
+      ],
+      "get": {
+        "summary": "Передает случайные байты потоком.",
+        "tags": [
+          "Dynamic data"
+        ],
+        "produces": [
+          "application/octet-stream",
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Ровно n случайных байтов.",
+            "schema": {
+              "type": "file"
+            }
+          },
+          "400": {
+            "description": "Недопустимое значение параметра.",
+            "schema": {
+              "type": "object",
+              "required": [
+                "status_code",
+                "error",
+                "detail"
+              ],
+              "properties": {
+                "status_code": {
+                  "type": "integer"
+                },
+                "error": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Сегмент пути с количеством должен состоять из десятичных цифр."
+          }
+        }
+      },
+      "head": {
+        "summary": "Возвращает статус и заголовки без тела.",
+        "tags": [
+          "Dynamic data"
+        ],
+        "responses": {
+          "200": {
+            "description": "Ровно n случайных байтов."
+          },
+          "400": {
+            "description": "Недопустимое значение параметра."
+          },
+          "404": {
+            "description": "Сегмент пути с количеством должен состоять из десятичных цифр."
+          }
+        }
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "responses": {
+          "200": {
+            "description": "Пустой ответ.",
+            "headers": {
+              "Allow": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Dynamic data"
+        ]
+      }
+    },
+    "/range/{n}": {
+      "parameters": [
+        {
+          "name": "n",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "minimum": 1,
+          "description": "Количество байтов. Настраиваемый предел по умолчанию — 1 048 576 байт."
+        },
+        {
+          "name": "Range",
+          "in": "header",
+          "type": "string",
+          "description": "Поддерживаются форматы bytes=first-last, bytes=first- и bytes=-suffix."
+        },
+        {
+          "name": "duration",
+          "in": "query",
+          "type": "string",
+          "default": "0",
+          "description": "Количество секунд, в том числе дробное, или длительность с единицей измерения, например 100ms. Настраиваемый предел по умолчанию — 10 секунд."
+        },
+        {
+          "name": "chunk_size",
+          "in": "query",
+          "type": "integer",
+          "minimum": 1,
+          "default": 10240,
+          "description": "Максимальное количество байтов за одну запись в поток."
+        }
+      ],
+      "get": {
+        "summary": "Передает диапазон байтов потоком.",
+        "tags": [
+          "Dynamic data"
+        ],
+        "produces": [
+          "application/octet-stream",
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Ресурс целиком.",
+            "headers": {
+              "Accept-Ranges": {
+                "type": "string"
+              },
+              "ETag": {
+                "type": "string"
+              },
+              "Content-Range": {
+                "type": "string"
+              },
+              "Content-Length": {
+                "type": "integer"
+              }
+            },
+            "schema": {
+              "type": "file"
+            }
+          },
+          "206": {
+            "description": "Часть ресурса.",
+            "headers": {
+              "Accept-Ranges": {
+                "type": "string"
+              },
+              "ETag": {
+                "type": "string"
+              },
+              "Content-Range": {
+                "type": "string"
+              },
+              "Content-Length": {
+                "type": "integer"
+              }
+            },
+            "schema": {
+              "type": "file"
+            }
+          },
+          "400": {
+            "description": "Недопустимое значение параметра.",
+            "schema": {
+              "type": "object",
+              "required": [
+                "status_code",
+                "error",
+                "detail"
+              ],
+              "properties": {
+                "status_code": {
+                  "type": "integer"
+                },
+                "error": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Сегмент пути с количеством должен состоять из десятичных цифр."
+          },
+          "416": {
+            "description": "Диапазон задан неверно или выходит за границы ресурса.",
+            "headers": {
+              "Accept-Ranges": {
+                "type": "string"
+              },
+              "ETag": {
+                "type": "string"
+              },
+              "Content-Range": {
+                "type": "string"
+              },
+              "Content-Length": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "description": "Ресурс содержит повторяющуюся последовательность букв от a до z. Обе границы входят в диапазон."
+      },
+      "head": {
+        "summary": "Возвращает статус и заголовки без тела.",
+        "tags": [
+          "Dynamic data"
+        ],
+        "responses": {
+          "200": {
+            "description": "Ресурс целиком.",
+            "headers": {
+              "Accept-Ranges": {
+                "type": "string"
+              },
+              "ETag": {
+                "type": "string"
+              },
+              "Content-Range": {
+                "type": "string"
+              },
+              "Content-Length": {
+                "type": "integer"
+              }
+            }
+          },
+          "206": {
+            "description": "Часть ресурса.",
+            "headers": {
+              "Accept-Ranges": {
+                "type": "string"
+              },
+              "ETag": {
+                "type": "string"
+              },
+              "Content-Range": {
+                "type": "string"
+              },
+              "Content-Length": {
+                "type": "integer"
+              }
+            }
+          },
+          "400": {
+            "description": "Недопустимое значение параметра."
+          },
+          "404": {
+            "description": "Сегмент пути с количеством должен состоять из десятичных цифр."
+          },
+          "416": {
+            "description": "Диапазон задан неверно или выходит за границы ресурса.",
+            "headers": {
+              "Accept-Ranges": {
+                "type": "string"
+              },
+              "ETag": {
+                "type": "string"
+              },
+              "Content-Range": {
+                "type": "string"
+              },
+              "Content-Length": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "responses": {
+          "200": {
+            "description": "Пустой ответ.",
+            "headers": {
+              "Allow": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Dynamic data"
+        ]
+      }
+    },
+    "/drip": {
+      "parameters": [
+        {
+          "name": "numbytes",
+          "in": "query",
+          "type": "integer",
+          "minimum": 1,
+          "description": "Количество байтов. Настраиваемый предел по умолчанию — 1 048 576 байт.",
+          "default": 10
+        },
+        {
+          "name": "duration",
+          "in": "query",
+          "type": "string",
+          "default": "2",
+          "description": "Количество секунд, в том числе дробное, или длительность с единицей измерения, например 100ms. Настраиваемый предел по умолчанию — 10 секунд."
+        },
+        {
+          "name": "delay",
+          "in": "query",
+          "type": "string",
+          "default": "0",
+          "description": "Задержка перед началом выдачи. Предел для суммы задержки и длительности выдачи по умолчанию — 10 секунд."
+        },
+        {
+          "name": "code",
+          "in": "query",
+          "type": "integer",
+          "minimum": 200,
+          "maximum": 599,
+          "default": 200
+        },
+        {
+          "name": "chunked",
+          "in": "query",
+          "type": "boolean",
+          "default": false,
+          "description": "Передача без заголовка Content-Length."
+        }
+      ],
+      "get": {
+        "summary": "Передает байты с паузами.",
+        "tags": [
+          "Dynamic data"
+        ],
+        "produces": [
+          "application/octet-stream",
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Поток символов «*» с паузами между порциями.",
+            "headers": {
+              "Content-Length": {
+                "type": "integer"
+              },
+              "Server-Timing": {
+                "type": "string"
+              }
+            },
+            "schema": {
+              "type": "file"
+            }
+          },
+          "400": {
+            "description": "Недопустимое значение параметра.",
+            "schema": {
+              "type": "object",
+              "required": [
+                "status_code",
+                "error",
+                "detail"
+              ],
+              "properties": {
+                "status_code": {
+                  "type": "integer"
+                },
+                "error": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Запрошенный HTTP-статус. Для кодов 204, 205 и 304 ответ не содержит тела.",
+            "headers": {
+              "Content-Length": {
+                "type": "integer"
+              },
+              "Server-Timing": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "head": {
+        "summary": "Возвращает статус и заголовки без тела.",
+        "tags": [
+          "Dynamic data"
+        ],
+        "responses": {
+          "200": {
+            "description": "Поток символов «*» с паузами между порциями.",
+            "headers": {
+              "Content-Length": {
+                "type": "integer"
+              },
+              "Server-Timing": {
+                "type": "string"
+              }
+            }
+          },
+          "400": {
+            "description": "Недопустимое значение параметра."
+          },
+          "default": {
+            "description": "Запрошенный HTTP-статус. Для кодов 204, 205 и 304 ответ не содержит тела.",
+            "headers": {
+              "Content-Length": {
+                "type": "integer"
+              },
+              "Server-Timing": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "responses": {
+          "200": {
+            "description": "Пустой ответ.",
+            "headers": {
+              "Allow": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Dynamic data"
+        ]
+      }
+    },
     "/absolute-redirect/{n}": {
       "get": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "n", 
-            "type": "integer"
+            "name": "n",
+            "type": "integer",
+            "minimum": 1
           }
-        ], 
-        "produces": [
-          "text/html"
-        ], 
+        ],
         "responses": {
           "302": {
-            "description": "A redirection."
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "404": {
+            "description": "Число перенаправлений задано неверно или меньше 1."
           }
-        }, 
-        "summary": "Absolutely 302 Redirects n times.", 
+        },
+        "summary": "Перенаправляет n раз со статусом 302 и абсолютными URL.",
         "tags": [
           "Redirects"
         ]
-      }
-    }, 
-    "/anything": {
-      "delete": {
-        "produces": [
-          "application/json"
-        ], 
+      },
+      "head": {
+        "parameters": [
+          {
+            "in": "path",
+            "required": true,
+            "name": "n",
+            "type": "integer",
+            "minimum": 1
+          }
+        ],
+        "responses": {
+          "302": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "404": {
+            "description": "Число перенаправлений задано неверно или меньше 1."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Redirects"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Redirects"
+        ],
         "responses": {
           "200": {
-            "description": "Anything passed in request"
+            "$ref": "#/responses/AutomaticOptions"
           }
-        }, 
-        "summary": "Returns anything passed in request data.", 
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "required": true,
+            "name": "n",
+            "type": "integer"
+          }
+        ]
+      }
+    },
+    "/anything": {
+      "delete": {
+        "parameters": [
+          {
+            "$ref": "#/parameters/EchoRequestBody"
+          }
+        ],
+        "consumes": [
+          "application/json",
+          "text/plain"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/EchoedRequest"
+          }
+        },
+        "summary": "Возвращает данные запроса.",
         "tags": [
           "Anything"
         ]
-      }, 
+      },
       "get": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "Anything passed in request"
+            "description": "Данные запроса."
           }
-        }, 
-        "summary": "Returns anything passed in request data.", 
+        },
+        "summary": "Возвращает данные запроса.",
         "tags": [
           "Anything"
         ]
-      }, 
+      },
       "patch": {
+        "parameters": [
+          {
+            "$ref": "#/parameters/EchoRequestBody"
+          }
+        ],
+        "consumes": [
+          "application/json",
+          "text/plain"
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "Anything passed in request"
+            "$ref": "#/responses/EchoedRequest"
           }
-        }, 
-        "summary": "Returns anything passed in request data.", 
+        },
+        "summary": "Возвращает данные запроса.",
         "tags": [
           "Anything"
         ]
-      }, 
+      },
       "post": {
+        "parameters": [
+          {
+            "$ref": "#/parameters/EchoRequestBody"
+          }
+        ],
+        "consumes": [
+          "application/json",
+          "text/plain"
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "Anything passed in request"
+            "$ref": "#/responses/EchoedRequest"
           }
-        }, 
-        "summary": "Returns anything passed in request data.", 
+        },
+        "summary": "Возвращает данные запроса.",
         "tags": [
           "Anything"
         ]
-      }, 
+      },
       "put": {
+        "parameters": [
+          {
+            "$ref": "#/parameters/EchoRequestBody"
+          }
+        ],
+        "consumes": [
+          "application/json",
+          "text/plain"
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "Anything passed in request"
+            "$ref": "#/responses/EchoedRequest"
           }
-        }, 
-        "summary": "Returns anything passed in request data.", 
+        },
+        "summary": "Возвращает данные запроса.",
+        "tags": [
+          "Anything"
+        ]
+      },
+      "head": {
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Данные запроса."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Anything"
+        ]
+      },
+      "options": {
+        "parameters": [
+          {
+            "$ref": "#/parameters/EchoRequestBody"
+          }
+        ],
+        "consumes": [
+          "application/json",
+          "text/plain"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/EchoedRequest"
+          }
+        },
+        "summary": "Возвращает данные запроса.",
         "tags": [
           "Anything"
         ]
       }
-    }, 
+    },
     "/anything/{anything}": {
       "parameters": [
         {
@@ -115,482 +1205,1134 @@
         }
       ],
       "delete": {
+        "parameters": [
+          {
+            "$ref": "#/parameters/EchoRequestBody"
+          }
+        ],
+        "consumes": [
+          "application/json",
+          "text/plain"
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "Anything passed in request"
+            "$ref": "#/responses/EchoedRequest"
           }
-        }, 
-        "summary": "Returns anything passed in request data.", 
+        },
+        "summary": "Возвращает данные запроса.",
         "tags": [
           "Anything"
         ]
-      }, 
+      },
       "get": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "Anything passed in request"
+            "description": "Данные запроса."
           }
-        }, 
-        "summary": "Returns anything passed in request data.", 
+        },
+        "summary": "Возвращает данные запроса.",
         "tags": [
           "Anything"
         ]
-      }, 
+      },
       "patch": {
+        "parameters": [
+          {
+            "$ref": "#/parameters/EchoRequestBody"
+          }
+        ],
+        "consumes": [
+          "application/json",
+          "text/plain"
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "Anything passed in request"
+            "$ref": "#/responses/EchoedRequest"
           }
-        }, 
-        "summary": "Returns anything passed in request data.", 
+        },
+        "summary": "Возвращает данные запроса.",
         "tags": [
           "Anything"
         ]
-      }, 
+      },
       "post": {
+        "parameters": [
+          {
+            "$ref": "#/parameters/EchoRequestBody"
+          }
+        ],
+        "consumes": [
+          "application/json",
+          "text/plain"
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "Anything passed in request"
+            "$ref": "#/responses/EchoedRequest"
           }
-        }, 
-        "summary": "Returns anything passed in request data.", 
+        },
+        "summary": "Возвращает данные запроса.",
         "tags": [
           "Anything"
         ]
-      }, 
+      },
       "put": {
+        "parameters": [
+          {
+            "$ref": "#/parameters/EchoRequestBody"
+          }
+        ],
+        "consumes": [
+          "application/json",
+          "text/plain"
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "Anything passed in request"
+            "$ref": "#/responses/EchoedRequest"
           }
-        }, 
-        "summary": "Returns anything passed in request data.", 
+        },
+        "summary": "Возвращает данные запроса.",
+        "tags": [
+          "Anything"
+        ]
+      },
+      "head": {
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Данные запроса."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Anything"
+        ]
+      },
+      "options": {
+        "parameters": [
+          {
+            "$ref": "#/parameters/EchoRequestBody"
+          }
+        ],
+        "consumes": [
+          "application/json",
+          "text/plain"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/EchoedRequest"
+          }
+        },
+        "summary": "Возвращает данные запроса.",
         "tags": [
           "Anything"
         ]
       }
-    }, 
+    },
     "/base64/{value}": {
       "get": {
         "parameters": [
           {
-            "default": "SFRUUEJJTiBpcyBhd2Vzb21l", 
-            "in": "path", 
+            "default": "SFRUUEJJTiBpcyBhd2Vzb21l",
+            "in": "path",
             "required": true,
-            "name": "value", 
+            "name": "value",
             "type": "string"
           }
-        ], 
+        ],
         "produces": [
           "text/html"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "Decoded base64 content."
+            "description": "Декодированный текст. При ошибке декодирования возвращается сообщение с примером Base64."
           }
-        }, 
-        "summary": "Decodes base64url-encoded string.", 
+        },
+        "summary": "Декодирует строку в формате Base64.",
         "tags": [
           "Dynamic data"
         ]
+      },
+      "head": {
+        "parameters": [
+          {
+            "default": "SFRUUEJJTiBpcyBhd2Vzb21l",
+            "in": "path",
+            "required": true,
+            "name": "value",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "text/html"
+        ],
+        "responses": {
+          "200": {
+            "description": "Заголовки ответа на запрос декодирования Base64. Ответ не содержит тела."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Dynamic data"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Dynamic data"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        },
+        "parameters": [
+          {
+            "default": "SFRUUEJJTiBpcyBhd2Vzb21l",
+            "in": "path",
+            "required": true,
+            "name": "value",
+            "type": "string"
+          }
+        ]
       }
-    }, 
+    },
     "/basic-auth/{user}/{passwd}": {
       "get": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "user", 
+            "name": "user",
             "type": "string"
           },
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "passwd", 
+            "name": "passwd",
             "type": "string"
           }
-        ], 
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "Sucessful authentication."
-          }, 
+            "description": "Аутентификация прошла успешно."
+          },
           "401": {
-            "description": "Unsuccessful authentication."
+            "description": "Аутентификация не пройдена."
           }
-        }, 
-        "summary": "Prompts the user for authorization using HTTP Basic Auth.", 
+        },
+        "summary": "Запрашивает аутентификацию HTTP Basic.",
         "tags": [
           "Auth"
         ]
+      },
+      "head": {
+        "parameters": [
+          {
+            "in": "path",
+            "required": true,
+            "name": "user",
+            "type": "string"
+          },
+          {
+            "in": "path",
+            "required": true,
+            "name": "passwd",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Аутентификация прошла успешно."
+          },
+          "401": {
+            "description": "Аутентификация не пройдена."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Auth"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Auth"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "required": true,
+            "name": "user",
+            "type": "string"
+          },
+          {
+            "in": "path",
+            "required": true,
+            "name": "passwd",
+            "type": "string"
+          }
+        ]
       }
-    }, 
+    },
     "/bearer": {
       "get": {
         "parameters": [
           {
-            "in": "header", 
-            "name": "Authorization", 
+            "in": "header",
+            "name": "Authorization",
             "type": "string"
           }
-        ], 
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "Sucessful authentication."
-          }, 
+            "description": "Аутентификация прошла успешно."
+          },
           "401": {
-            "description": "Unsuccessful authentication."
+            "description": "Аутентификация не пройдена."
           }
-        }, 
-        "summary": "Prompts the user for authorization using bearer authentication.", 
+        },
+        "summary": "Запрашивает аутентификацию с токеном Bearer.",
         "tags": [
           "Auth"
         ]
+      },
+      "head": {
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Authorization",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Аутентификация прошла успешно."
+          },
+          "401": {
+            "description": "Аутентификация не пройдена."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Auth"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Auth"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
-    }, 
+    },
     "/brotli": {
       "get": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "Brotli-encoded data."
+            "description": "Данные, сжатые алгоритмом Brotli."
           }
-        }, 
-        "summary": "Returns Brotli-encoded data.", 
+        },
+        "summary": "Возвращает данные, сжатые алгоритмом Brotli.",
         "tags": [
           "Response formats"
         ]
+      },
+      "head": {
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Данные, сжатые алгоритмом Brotli."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Response formats"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Response formats"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
-    }, 
+    },
     "/bytes/{n}": {
       "get": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "n", 
-            "type": "integer"
+            "name": "n",
+            "type": "integer",
+            "minimum": 0,
+            "description": "Количество байтов. Настраиваемый предел по умолчанию — 1 048 576 байт."
           },
           {
             "in": "query",
             "name": "seed",
-            "type": "integer"
+            "type": "integer",
+            "description": "Целочисленное начальное значение генератора в десятичной записи. С тем же seed маршрут /stream-bytes возвращает ту же последовательность."
           }
-        ], 
+        ],
         "produces": [
-          "application/octet-stream"
-        ], 
+          "application/octet-stream",
+          "application/json"
+        ],
         "responses": {
           "200": {
-            "description": "Bytes."
+            "description": "Случайные байты.",
+            "schema": {
+              "type": "file"
+            }
+          },
+          "400": {
+            "$ref": "#/responses/InvalidByteCountOrSeed"
           }
-        }, 
-        "summary": "Returns n random bytes generated with given seed", 
+        },
+        "summary": "Возвращает n случайных байтов с учетом параметра seed.",
         "tags": [
           "Dynamic data"
         ]
+      },
+      "head": {
+        "parameters": [
+          {
+            "in": "path",
+            "required": true,
+            "name": "n",
+            "type": "integer",
+            "minimum": 0,
+            "description": "Количество байтов. Настраиваемый предел по умолчанию — 1 048 576 байт."
+          },
+          {
+            "in": "query",
+            "name": "seed",
+            "type": "integer",
+            "description": "Целочисленное начальное значение генератора в десятичной записи."
+          }
+        ],
+        "produces": [
+          "application/octet-stream",
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Статус и заголовки ответа со случайными байтами."
+          },
+          "400": {
+            "description": "Недопустимое количество байтов или значение seed. Ответ на HEAD не содержит тела."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Dynamic data"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Dynamic data"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "required": true,
+            "name": "n",
+            "type": "integer"
+          }
+        ]
       }
-    }, 
+    },
     "/cache": {
       "get": {
         "parameters": [
           {
-            "in": "header", 
+            "in": "header",
             "name": "If-Modified-Since",
             "type": "string"
-          }, 
+          },
           {
-            "in": "header", 
+            "in": "header",
             "name": "If-None-Match",
             "type": "string"
           }
-        ], 
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "Cached response"
-          }, 
+            "description": "Данные запроса и заголовки кеширования."
+          },
           "304": {
-            "description": "Modified"
+            "description": "Ресурс не изменился."
           }
-        }, 
-        "summary": "Returns a 304 if an If-Modified-Since header or If-None-Match is present. Returns the same as a GET otherwise.", 
+        },
+        "summary": "При наличии If-Modified-Since или If-None-Match возвращает 304. В остальных случаях возвращает данные запроса.",
         "tags": [
           "Response inspection"
         ]
+      },
+      "head": {
+        "parameters": [
+          {
+            "in": "header",
+            "name": "If-Modified-Since",
+            "type": "string"
+          },
+          {
+            "in": "header",
+            "name": "If-None-Match",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Данные запроса и заголовки кеширования."
+          },
+          "304": {
+            "description": "Ресурс не изменился."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Response inspection"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Response inspection"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
-    }, 
+    },
     "/cache/{value}": {
       "get": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "value", 
+            "name": "value",
             "type": "integer"
           }
-        ], 
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "Cache control set"
+            "description": "Ответ с заголовком Cache-Control."
           }
-        }, 
-        "summary": "Sets a Cache-Control header for n seconds.", 
+        },
+        "summary": "Задает срок кеширования в n секунд через заголовок Cache-Control.",
         "tags": [
           "Response inspection"
         ]
+      },
+      "head": {
+        "parameters": [
+          {
+            "in": "path",
+            "required": true,
+            "name": "value",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Ответ с заголовком Cache-Control."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Response inspection"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Response inspection"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "required": true,
+            "name": "value",
+            "type": "integer"
+          }
+        ]
       }
-    }, 
+    },
     "/cookies": {
       "get": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "Set cookies."
+            "description": "Cookie из запроса."
           }
-        }, 
-        "summary": "Returns cookie data.", 
+        },
+        "summary": "Возвращает cookie из запроса.",
         "tags": [
           "Cookies"
         ]
+      },
+      "head": {
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Cookie из запроса."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Cookies"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Cookies"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
-    }, 
+    },
     "/cookies/delete": {
       "get": {
-        "description": "Accepts arbitrary query parameters as cookie names and values.",
+        "description": "Имена параметров указывают, какие cookie сделать просроченными. Значения параметров игнорируются.",
         "parameters": [
           {
             "in": "query",
             "name": "name",
-            "type": "string"
+            "type": "string",
+            "description": "Пример параметра строки запроса для cookie с именем name."
           }
         ],
-        "produces": [
-          "text/plain"
-        ], 
         "responses": {
-          "200": {
-            "description": "Redirect to cookie list"
+          "302": {
+            "$ref": "#/responses/CookieRedirect"
           }
-        }, 
-        "summary": "Deletes cookie(s) as provided by the query string and redirects to cookie list.", 
+        },
+        "summary": "Удаляет указанные в строке запроса cookie и перенаправляет на их список.",
         "tags": [
           "Cookies"
         ]
+      },
+      "head": {
+        "description": "Имена параметров указывают, какие cookie сделать просроченными. Значения параметров игнорируются.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "name",
+            "type": "string",
+            "description": "Пример параметра строки запроса для cookie с именем name."
+          }
+        ],
+        "responses": {
+          "302": {
+            "$ref": "#/responses/CookieRedirect"
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Cookies"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Cookies"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
-    }, 
+    },
     "/cookies/set": {
       "get": {
-        "description": "Accepts arbitrary query parameters as cookie names and values.",
+        "description": "Каждый параметр строки запроса задает имя и значение cookie. Например, ?theme=dark задает cookie theme со значением dark.",
         "parameters": [
           {
             "in": "query",
             "name": "name",
-            "type": "string"
+            "type": "string",
+            "description": "Пример параметра строки запроса для cookie с именем name."
           }
         ],
-        "produces": [
-          "text/plain"
-        ], 
         "responses": {
-          "200": {
-            "description": "Redirect to cookie list"
+          "302": {
+            "$ref": "#/responses/CookieRedirect"
           }
-        }, 
-        "summary": "Sets cookie(s) as provided by the query string and redirects to cookie list.", 
+        },
+        "summary": "Устанавливает cookie из строки запроса и перенаправляет на их список.",
         "tags": [
           "Cookies"
         ]
+      },
+      "head": {
+        "description": "Каждый параметр строки запроса задает имя и значение cookie. Например, ?theme=dark задает cookie theme со значением dark.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "name",
+            "type": "string",
+            "description": "Пример параметра строки запроса для cookie с именем name."
+          }
+        ],
+        "responses": {
+          "302": {
+            "$ref": "#/responses/CookieRedirect"
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Cookies"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Cookies"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
-    }, 
+    },
     "/cookies/set/{name}/{value}": {
       "get": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "name", 
+            "name": "name",
             "type": "string"
-          }, 
+          },
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "value", 
+            "name": "value",
             "type": "string"
           }
-        ], 
-        "produces": [
-          "text/plain"
-        ], 
+        ],
         "responses": {
-          "200": {
-            "description": "Set cookies and redirects to cookie list."
+          "302": {
+            "$ref": "#/responses/CookieRedirect"
           }
-        }, 
-        "summary": "Sets a cookie and redirects to cookie list.", 
+        },
+        "summary": "Устанавливает одну cookie и перенаправляет на список cookie.",
         "tags": [
           "Cookies"
         ]
+      },
+      "head": {
+        "parameters": [
+          {
+            "in": "path",
+            "required": true,
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "in": "path",
+            "required": true,
+            "name": "value",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "302": {
+            "$ref": "#/responses/CookieRedirect"
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Cookies"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Cookies"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "required": true,
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "in": "path",
+            "required": true,
+            "name": "value",
+            "type": "string"
+          }
+        ]
       }
-    }, 
+    },
     "/deflate": {
       "get": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "Defalte-encoded data."
+            "description": "Данные, сжатые алгоритмом Deflate."
           }
-        }, 
-        "summary": "Returns Deflate-encoded data.", 
+        },
+        "summary": "Возвращает данные, сжатые алгоритмом Deflate.",
         "tags": [
           "Response formats"
         ]
+      },
+      "head": {
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Данные, сжатые алгоритмом Deflate."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Response formats"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Response formats"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
     },
     "/delay/{delay}": {
       "delete": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "delay", 
+            "name": "delay",
             "type": "number",
-            "format": "double"
+            "format": "double",
+            "description": "Секунды. Настроенный предел по умолчанию равен 10 секундам."
+          },
+          {
+            "$ref": "#/parameters/EchoRequestBody"
           }
-        ], 
+        ],
+        "consumes": [
+          "application/json",
+          "text/plain"
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "A delayed response."
+            "$ref": "#/responses/EchoedRequest"
+          },
+          "400": {
+            "description": "Задержка не задана числом или отрицательна."
           }
-        }, 
-        "summary": "Returns a delayed response.",
+        },
+        "summary": "Возвращает ответ после заданной задержки.",
         "tags": [
           "Dynamic data"
         ]
-      }, 
+      },
       "get": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "delay", 
+            "name": "delay",
             "type": "number",
-            "format": "double"
+            "format": "double",
+            "description": "Секунды. Настроенный предел по умолчанию равен 10 секундам."
           }
-        ], 
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "A delayed response."
+            "description": "Ответ после заданной задержки.",
+            "headers": {
+              "Server-Timing": {
+                "type": "string",
+                "description": "Примененная задержка initial_delay в миллисекундах."
+              }
+            }
+          },
+          "400": {
+            "description": "Задержка не задана числом или отрицательна."
           }
-        }, 
-        "summary": "Returns a delayed response.",
+        },
+        "summary": "Возвращает ответ после заданной задержки.",
         "tags": [
           "Dynamic data"
         ]
-      }, 
+      },
       "patch": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "delay", 
+            "name": "delay",
             "type": "number",
-            "format": "double"
+            "format": "double",
+            "description": "Секунды. Настроенный предел по умолчанию равен 10 секундам."
+          },
+          {
+            "$ref": "#/parameters/EchoRequestBody"
           }
-        ], 
+        ],
+        "consumes": [
+          "application/json",
+          "text/plain"
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "A delayed response."
+            "$ref": "#/responses/EchoedRequest"
+          },
+          "400": {
+            "description": "Задержка не задана числом или отрицательна."
           }
-        }, 
-        "summary": "Returns a delayed response.",
+        },
+        "summary": "Возвращает ответ после заданной задержки.",
         "tags": [
           "Dynamic data"
         ]
-      }, 
+      },
       "post": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "delay", 
+            "name": "delay",
             "type": "number",
-            "format": "double"
+            "format": "double",
+            "description": "Секунды. Настроенный предел по умолчанию равен 10 секундам."
+          },
+          {
+            "$ref": "#/parameters/EchoRequestBody"
           }
-        ], 
+        ],
+        "consumes": [
+          "application/json",
+          "text/plain"
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "A delayed response."
+            "$ref": "#/responses/EchoedRequest"
+          },
+          "400": {
+            "description": "Задержка не задана числом или отрицательна."
           }
-        }, 
-        "summary": "Returns a delayed response.",
+        },
+        "summary": "Возвращает ответ после заданной задержки.",
         "tags": [
           "Dynamic data"
         ]
-      }, 
+      },
       "put": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "delay", 
+            "name": "delay",
             "type": "number",
-            "format": "double"
+            "format": "double",
+            "description": "Секунды. Настроенный предел по умолчанию равен 10 секундам."
+          },
+          {
+            "$ref": "#/parameters/EchoRequestBody"
           }
-        ], 
+        ],
+        "consumes": [
+          "application/json",
+          "text/plain"
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "A delayed response."
+            "$ref": "#/responses/EchoedRequest"
+          },
+          "400": {
+            "description": "Задержка не задана числом или отрицательна."
           }
-        }, 
-        "summary": "Returns a delayed response.",
+        },
+        "summary": "Возвращает ответ после заданной задержки.",
+        "tags": [
+          "Dynamic data"
+        ]
+      },
+      "head": {
+        "parameters": [
+          {
+            "in": "path",
+            "required": true,
+            "name": "delay",
+            "type": "number",
+            "format": "double",
+            "description": "Секунды. Настроенный предел по умолчанию равен 10 секундам."
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Ответ после заданной задержки.",
+            "headers": {
+              "Server-Timing": {
+                "type": "string",
+                "description": "Примененная задержка initial_delay в миллисекундах."
+              }
+            }
+          },
+          "400": {
+            "description": "Задержка не задана числом или отрицательна."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Dynamic data"
+        ]
+      },
+      "options": {
+        "parameters": [
+          {
+            "in": "path",
+            "required": true,
+            "name": "delay",
+            "type": "number",
+            "format": "double",
+            "description": "Секунды. Настроенный предел по умолчанию равен 10 секундам."
+          },
+          {
+            "$ref": "#/parameters/EchoRequestBody"
+          }
+        ],
+        "consumes": [
+          "application/json",
+          "text/plain"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/EchoedRequest"
+          },
+          "400": {
+            "description": "Задержка не задана числом или отрицательна."
+          }
+        },
+        "summary": "Возвращает ответ после заданной задержки.",
         "tags": [
           "Dynamic data"
         ]
@@ -598,52 +2340,119 @@
     },
     "/delete": {
       "delete": {
+        "parameters": [
+          {
+            "$ref": "#/parameters/EchoRequestBody"
+          }
+        ],
+        "consumes": [
+          "application/json",
+          "text/plain"
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "The request's DELETE parameters."
+            "$ref": "#/responses/EchoedRequest"
           }
-        }, 
-        "summary": "The request's DELETE parameters.", 
+        },
+        "summary": "Данные запроса DELETE.",
         "tags": [
           "HTTP Methods"
         ]
-      }
-    }, 
-    "/deny": {
-      "get": {
-        "produces": [
-          "text/plain"
-        ], 
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "HTTP Methods"
+        ],
         "responses": {
           "200": {
-            "description": "Denied message"
+            "$ref": "#/responses/AutomaticOptions"
           }
-        }, 
-        "summary": "Returns page denied by robots.txt rules.", 
+        }
+      }
+    },
+    "/deny": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Рисунок из символов ASCII. В ответе отсутствует заголовок Content-Type.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "summary": "Возвращает демонстрационную страницу. Файл robots.txt запрещает роботам обходить этот путь.",
         "tags": [
           "Response formats"
         ]
+      },
+      "head": {
+        "responses": {
+          "200": {
+            "description": "Ответ на HEAD не содержит тела."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Response formats"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Response formats"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
-    }, 
+    },
     "/encoding/utf8": {
       "get": {
         "produces": [
           "text/html"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "Encoded UTF-8 content."
+            "description": "Содержимое в кодировке UTF-8."
           }
-        }, 
-        "summary": "Returns a UTF-8 encoded body.", 
+        },
+        "summary": "Возвращает текст в кодировке UTF-8.",
         "tags": [
           "Response formats"
         ]
+      },
+      "head": {
+        "produces": [
+          "text/html"
+        ],
+        "responses": {
+          "200": {
+            "description": "Содержимое в кодировке UTF-8."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Response formats"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Response formats"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
-    }, 
+    },
     "/etag/{etag}": {
       "parameters": [
         {
@@ -656,283 +2465,797 @@
       "get": {
         "parameters": [
           {
-            "in": "header", 
+            "in": "header",
             "name": "If-None-Match",
             "type": "string"
           },
           {
-            "in": "header", 
+            "in": "header",
             "name": "If-Match",
             "type": "string"
           }
-        ], 
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "Normal response"
-          }, 
+            "description": "Данные запроса и текущий ETag.",
+            "headers": {
+              "ETag": {
+                "type": "string"
+              }
+            },
+            "schema": {
+              "type": "object"
+            }
+          },
+          "304": {
+            "$ref": "#/responses/ETagNotModified"
+          },
           "412": {
-            "description": "match"
+            "description": "Условие If-Match не выполнено. Ответ не содержит тела."
           }
-        }, 
-        "summary": "Assumes the resource has the given etag and responds to If-None-Match and If-Match headers appropriately.", 
+        },
+        "summary": "Использует указанный ETag ресурса и проверяет условия If-None-Match и If-Match.",
         "tags": [
           "Response inspection"
         ]
+      },
+      "head": {
+        "parameters": [
+          {
+            "in": "header",
+            "name": "If-None-Match",
+            "type": "string"
+          },
+          {
+            "in": "header",
+            "name": "If-Match",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Текущий ETag.",
+            "headers": {
+              "ETag": {
+                "type": "string"
+              }
+            }
+          },
+          "304": {
+            "$ref": "#/responses/ETagNotModified"
+          },
+          "412": {
+            "description": "Условие If-Match не выполнено. Ответ не содержит тела."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Response inspection"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Response inspection"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
-    }, 
+    },
     "/get": {
       "get": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "The request's query parameters."
+            "description": "Параметры строки запроса."
           }
-        }, 
-        "summary": "The request's query parameters.", 
+        },
+        "summary": "Параметры строки запроса.",
         "tags": [
           "HTTP Methods"
         ]
+      },
+      "head": {
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Параметры строки запроса."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "HTTP Methods"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "HTTP Methods"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
     },
     "/gzip": {
       "get": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "GZip-encoded data."
+            "description": "Данные, сжатые в формате gzip."
           }
-        }, 
-        "summary": "Returns GZip-encoded data.", 
+        },
+        "summary": "Возвращает данные, сжатые в формате gzip.",
         "tags": [
           "Response formats"
         ]
+      },
+      "head": {
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Данные, сжатые в формате gzip."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Response formats"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Response formats"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
-    }, 
+    },
     "/headers": {
       "get": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "The request's headers."
+            "description": "Заголовки запроса."
           }
-        }, 
-        "summary": "Return the incoming request's HTTP headers.", 
+        },
+        "summary": "Возвращает HTTP-заголовки запроса.",
         "tags": [
           "Request inspection"
         ]
+      },
+      "head": {
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Заголовки запроса."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Request inspection"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Request inspection"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
-    }, 
+    },
     "/hidden-basic-auth/{user}/{passwd}": {
       "get": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "user", 
+            "name": "user",
             "type": "string"
-          }, 
+          },
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "passwd", 
+            "name": "passwd",
             "type": "string"
           }
-        ], 
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "Sucessful authentication."
-          }, 
+            "description": "Аутентификация прошла успешно."
+          },
           "404": {
-            "description": "Unsuccessful authentication."
+            "description": "Аутентификация не пройдена."
           }
-        }, 
-        "summary": "Prompts the user for authorization using HTTP Basic Auth.", 
+        },
+        "summary": "Запрашивает аутентификацию HTTP Basic.",
         "tags": [
           "Auth"
         ]
+      },
+      "head": {
+        "parameters": [
+          {
+            "in": "path",
+            "required": true,
+            "name": "user",
+            "type": "string"
+          },
+          {
+            "in": "path",
+            "required": true,
+            "name": "passwd",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Аутентификация прошла успешно."
+          },
+          "404": {
+            "description": "Аутентификация не пройдена."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Auth"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Auth"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "required": true,
+            "name": "user",
+            "type": "string"
+          },
+          {
+            "in": "path",
+            "required": true,
+            "name": "passwd",
+            "type": "string"
+          }
+        ]
       }
-    }, 
+    },
     "/html": {
       "get": {
         "produces": [
           "text/html"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "An HTML page."
+            "description": "Страница HTML."
           }
-        }, 
-        "summary": "Returns a simple HTML document.", 
+        },
+        "summary": "Возвращает демонстрационный документ HTML.",
         "tags": [
           "Response formats"
         ]
+      },
+      "head": {
+        "produces": [
+          "text/html"
+        ],
+        "responses": {
+          "200": {
+            "description": "Страница HTML."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Response formats"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Response formats"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
-    }, 
+    },
     "/image": {
       "get": {
         "parameters": [
           {
             "in": "header",
             "name": "Accept",
-            "type": "string"
+            "type": "string",
+            "description": "Принимаемый тип изображения. Для image/* и допустимого */* сервер выбирает PNG."
           }
         ],
         "produces": [
-          "image/webp", 
-          "image/svg+xml", 
-          "image/jpeg", 
-          "image/png", 
-          "image/*"
-        ], 
+          "image/webp",
+          "image/svg+xml",
+          "image/jpeg",
+          "image/png",
+          "application/json"
+        ],
         "responses": {
           "200": {
-            "description": "An image."
+            "description": "Изображение.",
+            "schema": {
+              "type": "file"
+            }
+          },
+          "406": {
+            "$ref": "#/responses/NotAcceptable"
           }
-        }, 
-        "summary": "Returns a simple image of the type suggest by the Accept header.", 
+        },
+        "summary": "Возвращает изображение в формате, выбранном по заголовку Accept.",
         "tags": [
           "Images"
         ]
+      },
+      "head": {
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Accept",
+            "type": "string",
+            "description": "Принимаемый тип изображения. Для image/* и допустимого */* сервер выбирает PNG."
+          }
+        ],
+        "produces": [
+          "image/webp",
+          "image/svg+xml",
+          "image/jpeg",
+          "image/png",
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Статус и заголовки ответа для выбранного изображения."
+          },
+          "406": {
+            "$ref": "#/responses/NotAcceptableHeaders"
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Images"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Images"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
-    }, 
+    },
     "/image/jpeg": {
       "get": {
         "produces": [
           "image/jpeg"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "A JPEG image."
+            "description": "Изображение JPEG."
           }
-        }, 
-        "summary": "Returns a simple JPEG image.", 
+        },
+        "summary": "Возвращает изображение JPEG.",
         "tags": [
           "Images"
         ]
+      },
+      "head": {
+        "produces": [
+          "image/jpeg"
+        ],
+        "responses": {
+          "200": {
+            "description": "Изображение JPEG."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Images"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Images"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
-    }, 
+    },
     "/image/png": {
       "get": {
         "produces": [
           "image/png"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "A PNG image."
+            "description": "Изображение PNG."
           }
-        }, 
-        "summary": "Returns a simple PNG image.", 
+        },
+        "summary": "Возвращает изображение PNG.",
         "tags": [
           "Images"
         ]
+      },
+      "head": {
+        "produces": [
+          "image/png"
+        ],
+        "responses": {
+          "200": {
+            "description": "Изображение PNG."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Images"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Images"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
-    }, 
+    },
     "/image/svg": {
       "get": {
         "produces": [
           "image/svg+xml"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "An SVG image."
+            "description": "Изображение SVG."
           }
-        }, 
-        "summary": "Returns a simple SVG image.", 
+        },
+        "summary": "Возвращает изображение SVG.",
         "tags": [
           "Images"
         ]
+      },
+      "head": {
+        "produces": [
+          "image/svg+xml"
+        ],
+        "responses": {
+          "200": {
+            "description": "Изображение SVG."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Images"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Images"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
-    }, 
+    },
     "/image/webp": {
       "get": {
         "produces": [
           "image/webp"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "A WEBP image."
+            "description": "Изображение WebP."
           }
-        }, 
-        "summary": "Returns a simple WEBP image.", 
+        },
+        "summary": "Возвращает изображение WebP.",
         "tags": [
           "Images"
         ]
+      },
+      "head": {
+        "produces": [
+          "image/webp"
+        ],
+        "responses": {
+          "200": {
+            "description": "Изображение WebP."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Images"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Images"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
-    }, 
+    },
     "/ip": {
       "get": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "The Requester's IP Address."
+            "description": "IP-адрес клиента."
           }
-        }, 
-        "summary": "Returns the requester's IP Address.", 
+        },
+        "summary": "Возвращает IP-адрес клиента.",
         "tags": [
           "Request inspection"
         ]
+      },
+      "head": {
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "IP-адрес клиента."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Request inspection"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Request inspection"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
-    }, 
+    },
     "/json": {
       "get": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "An JSON document."
+            "description": "Демонстрационное слайд-шоу.",
+            "schema": {
+              "type": "object",
+              "required": [
+                "title",
+                "date",
+                "author",
+                "slides"
+              ],
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "example": "Sample Slide Show"
+                },
+                "date": {
+                  "type": "string",
+                  "example": "date of publication"
+                },
+                "author": {
+                  "type": "string",
+                  "example": "Yours Truly"
+                },
+                "slides": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "type",
+                      "title"
+                    ],
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "example": "all"
+                      },
+                      "title": {
+                        "type": "string",
+                        "example": "Overview"
+                      },
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
           }
-        }, 
-        "summary": "Returns a simple JSON document.", 
+        },
+        "summary": "Возвращает демонстрационный документ JSON.",
         "tags": [
           "Response formats"
         ]
+      },
+      "head": {
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Заголовки ответа с демонстрационным слайд-шоу. Ответ не содержит тела."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Response formats"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Response formats"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
-    }, 
+    },
     "/links/{n}/{offset}": {
       "get": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "n", 
+            "name": "n",
             "type": "integer"
-          }, 
+          },
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "offset", 
+            "name": "offset",
             "type": "integer"
           }
-        ], 
+        ],
         "produces": [
           "text/html"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "HTML links."
+            "description": "Страница HTML со ссылками."
           }
-        }, 
-        "summary": "Generate a page containing n links to other pages which do the same.", 
+        },
+        "summary": "Возвращает n пронумерованных позиций. Текущая позиция, указанная в offset, отображается без ссылки.",
         "tags": [
           "Dynamic data"
         ]
+      },
+      "head": {
+        "parameters": [
+          {
+            "in": "path",
+            "required": true,
+            "name": "n",
+            "type": "integer"
+          },
+          {
+            "in": "path",
+            "required": true,
+            "name": "offset",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "text/html"
+        ],
+        "responses": {
+          "200": {
+            "description": "Страница HTML со ссылками."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Dynamic data"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Dynamic data"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "required": true,
+            "name": "n",
+            "type": "integer"
+          },
+          {
+            "in": "path",
+            "required": true,
+            "name": "offset",
+            "type": "integer"
+          }
+        ]
       }
-    }, 
+    },
     "/links/{n}": {
       "get": {
         "parameters": [
@@ -948,232 +3271,725 @@
         ],
         "responses": {
           "302": {
-            "description": "A redirection to the first links page."
+            "description": "Перенаправление на первую страницу со ссылками."
           }
         },
-        "summary": "Redirects to the first page of n links.",
+        "summary": "Перенаправляет на первую страницу с n ссылками.",
         "tags": [
           "Dynamic data"
+        ]
+      },
+      "head": {
+        "parameters": [
+          {
+            "in": "path",
+            "required": true,
+            "name": "n",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "text/html"
+        ],
+        "responses": {
+          "302": {
+            "description": "Перенаправление на первую страницу со ссылками."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Dynamic data"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Dynamic data"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "required": true,
+            "name": "n",
+            "type": "integer"
+          }
         ]
       }
     },
     "/patch": {
       "patch": {
+        "parameters": [
+          {
+            "$ref": "#/parameters/EchoRequestBody"
+          }
+        ],
+        "consumes": [
+          "application/json",
+          "text/plain"
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "The request's PATCH parameters."
+            "$ref": "#/responses/EchoedRequest"
           }
-        }, 
-        "summary": "The request's PATCH parameters.", 
+        },
+        "summary": "Данные запроса PATCH.",
         "tags": [
           "HTTP Methods"
         ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "HTTP Methods"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
-    }, 
+    },
     "/post": {
       "post": {
+        "parameters": [
+          {
+            "$ref": "#/parameters/EchoRequestBody"
+          }
+        ],
+        "consumes": [
+          "application/json",
+          "text/plain"
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "The request's POST parameters."
+            "$ref": "#/responses/EchoedRequest"
           }
-        }, 
-        "summary": "The request's POST parameters.", 
+        },
+        "summary": "Данные запроса POST.",
         "tags": [
           "HTTP Methods"
         ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "HTTP Methods"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
-    }, 
+    },
     "/put": {
       "put": {
+        "parameters": [
+          {
+            "$ref": "#/parameters/EchoRequestBody"
+          }
+        ],
+        "consumes": [
+          "application/json",
+          "text/plain"
+        ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "The request's PUT parameters."
+            "$ref": "#/responses/EchoedRequest"
           }
-        }, 
-        "summary": "The request's PUT parameters.", 
+        },
+        "summary": "Данные запроса PUT.",
         "tags": [
           "HTTP Methods"
         ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "HTTP Methods"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
-    }, 
+    },
     "/redirect-to": {
       "delete": {
-        "produces": [
-          "text/html"
-        ], 
-        "responses": {
-          "302": {
-            "description": "A redirection."
+        "parameters": [
+          {
+            "in": "formData",
+            "name": "url",
+            "required": true,
+            "type": "string",
+            "description": "URL назначения."
+          },
+          {
+            "in": "formData",
+            "name": "status_code",
+            "type": "integer",
+            "minimum": 300,
+            "maximum": 308,
+            "default": 302,
+            "description": "Запрошенный код состояния. Для значений вне указанного диапазона используется 302."
           }
-        }, 
-        "summary": "302/3XX Redirects to the given URL.", 
+        ],
+        "consumes": [
+          "application/x-www-form-urlencoded",
+          "multipart/form-data"
+        ],
+        "responses": {
+          "300": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "301": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "302": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "303": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "304": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "305": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "306": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "307": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "308": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "400": {
+            "description": "Параметр url отсутствует или пуст."
+          }
+        },
+        "summary": "Перенаправляет на указанный URL.",
         "tags": [
           "Redirects"
         ]
-      }, 
+      },
       "get": {
         "parameters": [
           {
-            "in": "query", 
-            "name": "url", 
-            "required": true, 
-            "type": "string"
-          }, 
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string",
+            "description": "URL назначения."
+          },
           {
-            "in": "query", 
-            "name": "status_code", 
-            "type": "integer"
+            "in": "query",
+            "name": "status_code",
+            "type": "integer",
+            "minimum": 300,
+            "maximum": 308,
+            "default": 302,
+            "description": "Запрошенный код состояния. Для значений вне указанного диапазона используется 302."
           }
-        ], 
-        "produces": [
-          "text/html"
-        ], 
+        ],
         "responses": {
+          "300": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "301": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
           "302": {
-            "description": "A redirection."
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "303": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "304": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "305": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "306": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "307": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "308": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "400": {
+            "description": "Параметр url отсутствует или пуст."
           }
-        }, 
-        "summary": "302/3XX Redirects to the given URL.", 
+        },
+        "summary": "Перенаправляет на указанный URL.",
         "tags": [
           "Redirects"
         ]
-      }, 
+      },
       "patch": {
-        "produces": [
-          "text/html"
-        ], 
-        "responses": {
-          "302": {
-            "description": "A redirection."
+        "parameters": [
+          {
+            "in": "formData",
+            "name": "url",
+            "required": true,
+            "type": "string",
+            "description": "URL назначения."
+          },
+          {
+            "in": "formData",
+            "name": "status_code",
+            "type": "integer",
+            "minimum": 300,
+            "maximum": 308,
+            "default": 302,
+            "description": "Запрошенный код состояния. Для значений вне указанного диапазона используется 302."
           }
-        }, 
-        "summary": "302/3XX Redirects to the given URL.", 
+        ],
+        "consumes": [
+          "application/x-www-form-urlencoded",
+          "multipart/form-data"
+        ],
+        "responses": {
+          "300": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "301": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "302": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "303": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "304": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "305": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "306": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "307": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "308": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "400": {
+            "description": "Параметр url отсутствует или пуст."
+          }
+        },
+        "summary": "Перенаправляет на указанный URL.",
         "tags": [
           "Redirects"
         ]
-      }, 
+      },
       "post": {
         "parameters": [
           {
-            "in": "formData", 
-            "name": "url", 
-            "required": true, 
-            "type": "string"
-          }, 
+            "in": "formData",
+            "name": "url",
+            "required": true,
+            "type": "string",
+            "description": "URL назначения."
+          },
           {
-            "in": "formData", 
-            "name": "status_code", 
-            "required": false, 
-            "type": "integer"
+            "in": "formData",
+            "name": "status_code",
+            "type": "integer",
+            "minimum": 300,
+            "maximum": 308,
+            "default": 302,
+            "description": "Запрошенный код состояния. Для значений вне указанного диапазона используется 302."
           }
-        ], 
-        "produces": [
-          "text/html"
-        ], 
+        ],
+        "consumes": [
+          "application/x-www-form-urlencoded",
+          "multipart/form-data"
+        ],
         "responses": {
+          "300": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "301": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
           "302": {
-            "description": "A redirection."
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "303": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "304": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "305": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "306": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "307": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "308": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "400": {
+            "description": "Параметр url отсутствует или пуст."
           }
-        }, 
-        "summary": "302/3XX Redirects to the given URL.", 
+        },
+        "summary": "Перенаправляет на указанный URL.",
         "tags": [
           "Redirects"
         ]
-      }, 
+      },
       "put": {
         "parameters": [
           {
-            "in": "formData", 
-            "name": "url", 
-            "required": true, 
-            "type": "string"
-          }, 
+            "in": "formData",
+            "name": "url",
+            "required": true,
+            "type": "string",
+            "description": "URL назначения."
+          },
           {
-            "in": "formData", 
-            "name": "status_code", 
-            "required": false, 
-            "type": "integer"
+            "in": "formData",
+            "name": "status_code",
+            "type": "integer",
+            "minimum": 300,
+            "maximum": 308,
+            "default": 302,
+            "description": "Запрошенный код состояния. Для значений вне указанного диапазона используется 302."
           }
-        ], 
-        "produces": [
-          "text/html"
-        ], 
+        ],
+        "consumes": [
+          "application/x-www-form-urlencoded",
+          "multipart/form-data"
+        ],
         "responses": {
+          "300": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "301": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
           "302": {
-            "description": "A redirection."
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "303": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "304": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "305": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "306": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "307": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "308": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "400": {
+            "description": "Параметр url отсутствует или пуст."
           }
-        }, 
-        "summary": "302/3XX Redirects to the given URL.", 
+        },
+        "summary": "Перенаправляет на указанный URL.",
+        "tags": [
+          "Redirects"
+        ]
+      },
+      "head": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string",
+            "description": "URL назначения."
+          },
+          {
+            "in": "query",
+            "name": "status_code",
+            "type": "integer",
+            "minimum": 300,
+            "maximum": 308,
+            "default": 302,
+            "description": "Запрошенный код состояния. Для значений вне указанного диапазона используется 302."
+          }
+        ],
+        "responses": {
+          "300": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "301": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "302": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "303": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "304": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "305": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "306": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "307": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "308": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "400": {
+            "description": "Параметр url отсутствует или пуст."
+          }
+        },
+        "summary": "Возвращает статус и заголовки перенаправления.",
+        "tags": [
+          "Redirects"
+        ]
+      },
+      "options": {
+        "parameters": [
+          {
+            "in": "formData",
+            "name": "url",
+            "required": true,
+            "type": "string",
+            "description": "URL назначения."
+          },
+          {
+            "in": "formData",
+            "name": "status_code",
+            "type": "integer",
+            "minimum": 300,
+            "maximum": 308,
+            "default": 302,
+            "description": "Запрошенный код состояния. Для значений вне указанного диапазона используется 302."
+          }
+        ],
+        "consumes": [
+          "application/x-www-form-urlencoded",
+          "multipart/form-data"
+        ],
+        "responses": {
+          "300": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "301": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "302": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "303": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "304": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "305": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "306": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "307": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "308": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "400": {
+            "description": "Параметр url отсутствует или пуст."
+          }
+        },
+        "summary": "Перенаправляет на указанный URL.",
         "tags": [
           "Redirects"
         ]
       }
-    }, 
+    },
     "/redirect/{n}": {
       "get": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "n", 
-            "type": "integer"
+            "name": "n",
+            "type": "integer",
+            "minimum": 1
           },
           {
             "in": "query",
             "name": "absolute",
             "type": "boolean"
           }
-        ], 
-        "produces": [
-          "text/html"
-        ], 
+        ],
         "responses": {
           "302": {
-            "description": "A redirection."
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "404": {
+            "description": "Число перенаправлений задано неверно или меньше 1."
           }
-        }, 
-        "summary": "302 Redirects n times.", 
+        },
+        "summary": "Перенаправляет n раз со статусом 302.",
         "tags": [
           "Redirects"
         ]
+      },
+      "head": {
+        "parameters": [
+          {
+            "in": "path",
+            "required": true,
+            "name": "n",
+            "type": "integer",
+            "minimum": 1
+          },
+          {
+            "in": "query",
+            "name": "absolute",
+            "type": "boolean"
+          }
+        ],
+        "responses": {
+          "302": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "404": {
+            "description": "Число перенаправлений задано неверно или меньше 1."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Redirects"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Redirects"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "required": true,
+            "name": "n",
+            "type": "integer"
+          }
+        ]
       }
-    }, 
+    },
     "/relative-redirect/{n}": {
       "get": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "n", 
-            "type": "integer"
+            "name": "n",
+            "type": "integer",
+            "minimum": 1
           }
-        ], 
-        "produces": [
-          "text/html"
-        ], 
+        ],
         "responses": {
           "302": {
-            "description": "A redirection."
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "404": {
+            "description": "Число перенаправлений задано неверно или меньше 1."
           }
-        }, 
-        "summary": "Relatively 302 Redirects n times.", 
+        },
+        "summary": "Перенаправляет n раз со статусом 302 и относительными URL.",
         "tags": [
           "Redirects"
         ]
+      },
+      "head": {
+        "parameters": [
+          {
+            "in": "path",
+            "required": true,
+            "name": "n",
+            "type": "integer",
+            "minimum": 1
+          }
+        ],
+        "responses": {
+          "302": {
+            "$ref": "#/responses/RedirectToLocation"
+          },
+          "404": {
+            "description": "Число перенаправлений задано неверно или меньше 1."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Redirects"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Redirects"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "required": true,
+            "name": "n",
+            "type": "integer"
+          }
+        ]
       }
-    }, 
+    },
     "/response-headers": {
       "get": {
-        "description": "Accepts arbitrary query parameters as response headers.",
+        "description": "Параметры строки запроса задают имена и значения заголовков ответа.",
         "parameters": [
           {
             "in": "query",
@@ -1183,19 +3999,19 @@
         ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "Response headers"
+            "description": "Заголовки ответа."
           }
-        }, 
-        "summary": "Returns a set of response headers from the query string.", 
+        },
+        "summary": "Формирует заголовки ответа из параметров строки запроса.",
         "tags": [
           "Response inspection"
         ]
-      }, 
+      },
       "post": {
-        "description": "Accepts arbitrary query parameters as response headers.",
+        "description": "Параметры строки запроса задают имена и значения заголовков ответа.",
         "parameters": [
           {
             "in": "query",
@@ -1205,343 +4021,755 @@
         ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "Response headers"
+            "description": "Заголовки ответа."
           }
-        }, 
-        "summary": "Returns a set of response headers from the query string.", 
+        },
+        "summary": "Формирует заголовки ответа из параметров строки запроса.",
         "tags": [
           "Response inspection"
         ]
+      },
+      "head": {
+        "description": "Параметры строки запроса задают имена и значения заголовков ответа.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "X-Test",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Заголовки ответа."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Response inspection"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Response inspection"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
-    }, 
+    },
     "/robots.txt": {
       "get": {
         "produces": [
           "text/plain"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "Robots file"
+            "description": "Файл robots.txt."
           }
-        }, 
-        "summary": "Returns some robots.txt rules.", 
+        },
+        "summary": "Возвращает правила из robots.txt.",
         "tags": [
           "Response formats"
         ]
+      },
+      "head": {
+        "produces": [
+          "text/plain"
+        ],
+        "responses": {
+          "200": {
+            "description": "Файл robots.txt."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Response formats"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Response formats"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
-    }, 
+    },
     "/status/{codes}": {
+      "parameters": [
+        {
+          "$ref": "#/parameters/StatusCodes"
+        }
+      ],
       "delete": {
-        "parameters": [
-          {
-            "in": "path", 
-            "required": true,
-            "name": "codes",
-            "type": "string"
-          }
-        ], 
         "produces": [
-          "text/plain"
-        ], 
+          "text/html",
+          "application/json"
+        ],
         "responses": {
-          "100": {
-            "description": "Informational responses"
-          }, 
           "200": {
-            "description": "Success"
-          }, 
-          "300": {
-            "description": "Redirection"
-          }, 
+            "description": "Выбран статус 200."
+          },
           "400": {
-            "description": "Client Errors"
-          }, 
-          "500": {
-            "description": "Server Errors"
+            "description": "Выбран статус 400 либо список содержит неверный код состояния или недопустимый вес.",
+            "schema": {
+              "type": "string",
+              "description": "При ошибке разбора возвращается сообщение."
+            }
+          },
+          "406": {
+            "$ref": "#/responses/NotAcceptable"
+          },
+          "default": {
+            "$ref": "#/responses/SelectedStatus"
           }
-        }, 
-        "summary": "Return status code or random status code if more than one are given", 
+        },
+        "summary": "Возвращает запрошенный статус или выбирает его с учетом весов.",
         "tags": [
           "Status codes"
         ]
-      }, 
+      },
       "get": {
-        "parameters": [
-          {
-            "in": "path", 
-            "required": true,
-            "name": "codes",
-            "type": "string"
-          }
-        ], 
         "produces": [
-          "text/plain"
-        ], 
+          "text/html",
+          "application/json"
+        ],
         "responses": {
-          "100": {
-            "description": "Informational responses"
-          }, 
           "200": {
-            "description": "Success"
-          }, 
-          "300": {
-            "description": "Redirection"
-          }, 
+            "description": "Выбран статус 200."
+          },
           "400": {
-            "description": "Client Errors"
-          }, 
-          "500": {
-            "description": "Server Errors"
+            "description": "Выбран статус 400 либо список содержит неверный код состояния или недопустимый вес.",
+            "schema": {
+              "type": "string",
+              "description": "При ошибке разбора возвращается сообщение."
+            }
+          },
+          "406": {
+            "$ref": "#/responses/NotAcceptable"
+          },
+          "default": {
+            "$ref": "#/responses/SelectedStatus"
           }
-        }, 
-        "summary": "Return status code or random status code if more than one are given", 
+        },
+        "summary": "Возвращает запрошенный статус или выбирает его с учетом весов.",
         "tags": [
           "Status codes"
         ]
-      }, 
+      },
       "patch": {
-        "parameters": [
-          {
-            "in": "path", 
-            "required": true,
-            "name": "codes",
-            "type": "string"
-          }
-        ], 
         "produces": [
-          "text/plain"
-        ], 
+          "text/html",
+          "application/json"
+        ],
         "responses": {
-          "100": {
-            "description": "Informational responses"
-          }, 
           "200": {
-            "description": "Success"
-          }, 
-          "300": {
-            "description": "Redirection"
-          }, 
+            "description": "Выбран статус 200."
+          },
           "400": {
-            "description": "Client Errors"
-          }, 
-          "500": {
-            "description": "Server Errors"
+            "description": "Выбран статус 400 либо список содержит неверный код состояния или недопустимый вес.",
+            "schema": {
+              "type": "string",
+              "description": "При ошибке разбора возвращается сообщение."
+            }
+          },
+          "406": {
+            "$ref": "#/responses/NotAcceptable"
+          },
+          "default": {
+            "$ref": "#/responses/SelectedStatus"
           }
-        }, 
-        "summary": "Return status code or random status code if more than one are given", 
+        },
+        "summary": "Возвращает запрошенный статус или выбирает его с учетом весов.",
         "tags": [
           "Status codes"
         ]
-      }, 
+      },
       "post": {
-        "parameters": [
-          {
-            "in": "path", 
-            "required": true,
-            "name": "codes",
-            "type": "string"
-          }
-        ], 
         "produces": [
-          "text/plain"
-        ], 
+          "text/html",
+          "application/json"
+        ],
         "responses": {
-          "100": {
-            "description": "Informational responses"
-          }, 
           "200": {
-            "description": "Success"
-          }, 
-          "300": {
-            "description": "Redirection"
-          }, 
+            "description": "Выбран статус 200."
+          },
           "400": {
-            "description": "Client Errors"
-          }, 
-          "500": {
-            "description": "Server Errors"
+            "description": "Выбран статус 400 либо список содержит неверный код состояния или недопустимый вес.",
+            "schema": {
+              "type": "string",
+              "description": "При ошибке разбора возвращается сообщение."
+            }
+          },
+          "406": {
+            "$ref": "#/responses/NotAcceptable"
+          },
+          "default": {
+            "$ref": "#/responses/SelectedStatus"
           }
-        }, 
-        "summary": "Return status code or random status code if more than one are given", 
+        },
+        "summary": "Возвращает запрошенный статус или выбирает его с учетом весов.",
         "tags": [
           "Status codes"
         ]
-      }, 
+      },
       "put": {
-        "parameters": [
-          {
-            "in": "path", 
-            "required": true,
-            "name": "codes",
-            "type": "string"
-          }
-        ], 
         "produces": [
-          "text/plain"
-        ], 
+          "text/html",
+          "application/json"
+        ],
         "responses": {
-          "100": {
-            "description": "Informational responses"
-          }, 
           "200": {
-            "description": "Success"
-          }, 
-          "300": {
-            "description": "Redirection"
-          }, 
+            "description": "Выбран статус 200."
+          },
           "400": {
-            "description": "Client Errors"
-          }, 
-          "500": {
-            "description": "Server Errors"
+            "description": "Выбран статус 400 либо список содержит неверный код состояния или недопустимый вес.",
+            "schema": {
+              "type": "string",
+              "description": "При ошибке разбора возвращается сообщение."
+            }
+          },
+          "406": {
+            "$ref": "#/responses/NotAcceptable"
+          },
+          "default": {
+            "$ref": "#/responses/SelectedStatus"
           }
-        }, 
-        "summary": "Return status code or random status code if more than one are given", 
+        },
+        "summary": "Возвращает запрошенный статус или выбирает его с учетом весов.",
+        "tags": [
+          "Status codes"
+        ]
+      },
+      "head": {
+        "produces": [
+          "text/html",
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Выбран статус 200."
+          },
+          "400": {
+            "description": "Выбран статус 400 либо список содержит неверный код состояния или недопустимый вес."
+          },
+          "406": {
+            "$ref": "#/responses/NotAcceptableHeaders"
+          },
+          "default": {
+            "$ref": "#/responses/SelectedStatusHeaders"
+          }
+        },
+        "summary": "Возвращает запрошенный статус или выбирает его с учетом весов.",
+        "tags": [
+          "Status codes"
+        ]
+      },
+      "options": {
+        "produces": [
+          "text/html",
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Выбран статус 200."
+          },
+          "400": {
+            "description": "Выбран статус 400 либо список содержит неверный код состояния или недопустимый вес.",
+            "schema": {
+              "type": "string",
+              "description": "При ошибке разбора возвращается сообщение."
+            }
+          },
+          "406": {
+            "$ref": "#/responses/NotAcceptable"
+          },
+          "default": {
+            "$ref": "#/responses/SelectedStatus"
+          }
+        },
+        "summary": "Возвращает запрошенный статус или выбирает его с учетом весов.",
         "tags": [
           "Status codes"
         ]
       }
-    }, 
+    },
     "/user-agent": {
       "get": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "The request's User-Agent header."
+            "description": "Заголовок User-Agent запроса."
           }
-        }, 
-        "summary": "Return the incoming requests's User-Agent header.", 
+        },
+        "summary": "Возвращает заголовок User-Agent запроса.",
         "tags": [
           "Request inspection"
         ]
+      },
+      "head": {
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Заголовок User-Agent запроса."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Request inspection"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Request inspection"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
-    }, 
+    },
     "/uuid": {
       "get": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "A UUID4."
+            "description": "UUID версии 4."
           }
-        }, 
-        "summary": "Return a UUID4.", 
+        },
+        "summary": "Возвращает UUID версии 4.",
         "tags": [
           "Dynamic data"
         ]
+      },
+      "head": {
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "UUID версии 4."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Dynamic data"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Dynamic data"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
-    }, 
+    },
     "/uuid/{n}": {
       "get": {
         "parameters": [
           {
-            "in": "path", 
+            "in": "path",
             "required": true,
-            "name": "n", 
+            "name": "n",
             "type": "integer"
           }
         ],
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "A UUID4."
+            "description": "UUID версии 4."
           }
-        }, 
-        "summary": "Return a UUID4.", 
+        },
+        "summary": "Возвращает UUID версии 4.",
         "tags": [
           "Dynamic data"
         ]
+      },
+      "head": {
+        "parameters": [
+          {
+            "in": "path",
+            "required": true,
+            "name": "n",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "UUID версии 4."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Dynamic data"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Dynamic data"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "required": true,
+            "name": "n",
+            "type": "integer"
+          }
+        ]
       }
-    }, 
+    },
     "/xml": {
       "get": {
         "produces": [
           "application/xml"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "An XML document."
+            "description": "Документ XML."
           }
-        }, 
-        "summary": "Returns a simple XML document.", 
+        },
+        "summary": "Возвращает демонстрационный документ XML.",
         "tags": [
           "Response formats"
         ]
+      },
+      "head": {
+        "produces": [
+          "application/xml"
+        ],
+        "responses": {
+          "200": {
+            "description": "Документ XML."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Response formats"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Response formats"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
     },
     "/zstd": {
       "get": {
         "produces": [
           "application/json"
-        ], 
+        ],
         "responses": {
           "200": {
-            "description": "Zstd-encoded data."
+            "description": "Данные, сжатые алгоритмом Zstd."
           }
-        }, 
-        "summary": "Returns Zstd-encoded data.", 
+        },
+        "summary": "Возвращает данные, сжатые алгоритмом Zstd.",
         "tags": [
           "Response formats"
         ]
+      },
+      "head": {
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Данные, сжатые алгоритмом Zstd."
+          }
+        },
+        "summary": "Возвращает заголовки ответа на GET.",
+        "tags": [
+          "Response formats"
+        ]
+      },
+      "options": {
+        "summary": "Возвращает список допустимых HTTP-методов.",
+        "tags": [
+          "Response formats"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/AutomaticOptions"
+          }
+        }
       }
     }
-  }, 
+  },
   "schemes": [
     "http"
-  ], 
-  "swagger": "2.0", 
+  ],
+  "swagger": "2.0",
   "tags": [
     {
-      "description": "Testing different HTTP verbs", 
+      "description": "Проверка разных HTTP-методов.",
       "name": "HTTP Methods"
-    }, 
+    },
     {
-      "description": "Auth methods", 
+      "description": "Способы аутентификации.",
       "name": "Auth"
-    }, 
+    },
     {
-      "description": "Generates responses with given status code", 
+      "description": "Формирование ответов с заданным кодом состояния.",
       "name": "Status codes"
-    }, 
+    },
     {
-      "description": "Inspect the request data", 
+      "description": "Просмотр данных запроса.",
       "name": "Request inspection"
-    }, 
+    },
     {
-      "description": "Inspect the response data like caching and headers", 
+      "description": "Проверка заголовков ответа и кеширования.",
       "name": "Response inspection"
-    }, 
+    },
     {
-      "description": "Returns responses in different data formats", 
+      "description": "Ответы в разных форматах.",
       "name": "Response formats"
-    }, 
+    },
     {
-      "description": "Generates random and dynamic data", 
+      "description": "Генерация случайных и динамических данных.",
       "name": "Dynamic data"
-    }, 
+    },
     {
-      "description": "Creates, reads and deletes Cookies", 
+      "description": "Создание, чтение и удаление cookie.",
       "name": "Cookies"
-    }, 
+    },
     {
-      "description": "Returns different image formats", 
+      "description": "Изображения в разных форматах.",
       "name": "Images"
-    }, 
+    },
     {
-      "description": "Returns different redirect responses", 
+      "description": "Ответы с перенаправлением.",
       "name": "Redirects"
-    }, 
+    },
     {
-      "description": "Returns anything that is passed to request", 
+      "description": "Возвращает данные, переданные в запросе.",
       "name": "Anything"
     }
-  ]
+  ],
+  "responses": {
+    "AutomaticOptions": {
+      "description": "Допустимые HTTP-методы для маршрута.",
+      "headers": {
+        "Allow": {
+          "type": "string",
+          "description": "Список HTTP-методов через запятую."
+        }
+      }
+    },
+    "CookieRedirect": {
+      "description": "После обновления указанных cookie перенаправляет на /cookies.",
+      "headers": {
+        "Location": {
+          "type": "string",
+          "description": "Список cookie по адресу /cookies."
+        },
+        "Set-Cookie": {
+          "type": "string",
+          "description": "Для каждой установленной или просроченной cookie отправляется отдельный заголовок Set-Cookie."
+        }
+      }
+    },
+    "RedirectToLocation": {
+      "description": "Перенаправление с выбранным кодом состояния и URL назначения в заголовке Location.",
+      "headers": {
+        "Location": {
+          "type": "string",
+          "description": "URL назначения из запроса."
+        }
+      }
+    },
+    "ETagNotModified": {
+      "description": "Заголовок If-None-Match содержит ETag ресурса или значение *. Ответ не содержит тела.",
+      "headers": {
+        "ETag": {
+          "type": "string"
+        }
+      }
+    },
+    "NotAcceptable": {
+      "description": "Подходящий формат изображения отсутствует. В ответе перечислены поддерживаемые типы.",
+      "schema": {
+        "type": "object",
+        "required": [
+          "message",
+          "accept"
+        ],
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "accept": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "NotAcceptableHeaders": {
+      "description": "Подходящий тип содержимого отсутствует. Ответ на HEAD не содержит тела."
+    },
+    "InvalidByteCountOrSeed": {
+      "description": "Недопустимое количество байтов или значение seed. Предел размера ответа по умолчанию — 1 МиБ.",
+      "schema": {
+        "type": "object",
+        "required": [
+          "status_code",
+          "error",
+          "detail"
+        ],
+        "properties": {
+          "status_code": {
+            "type": "integer"
+          },
+          "error": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "SelectedStatus": {
+      "description": "Возвращает выбранный HTTP-статус. Наличие и формат тела зависят от статуса.",
+      "headers": {
+        "Location": {
+          "type": "string",
+          "description": "URL перенаправления для кодов от 301 до 307, кроме 304."
+        },
+        "WWW-Authenticate": {
+          "type": "string",
+          "description": "Запрос аутентификации Basic для статуса 401."
+        },
+        "Proxy-Authenticate": {
+          "type": "string",
+          "description": "Запрос аутентификации на прокси для статуса 407."
+        },
+        "x-more-info": {
+          "type": "string",
+          "description": "Дополнительная информация для кодов 402 и 418."
+        }
+      },
+      "schema": {
+        "type": "string"
+      }
+    },
+    "SelectedStatusHeaders": {
+      "description": "Выбранный HTTP-статус и соответствующие заголовки. Ответ на HEAD не содержит тела.",
+      "headers": {
+        "Location": {
+          "type": "string",
+          "description": "URL перенаправления для кодов от 301 до 307, кроме 304."
+        },
+        "WWW-Authenticate": {
+          "type": "string",
+          "description": "Запрос аутентификации Basic для статуса 401."
+        },
+        "Proxy-Authenticate": {
+          "type": "string",
+          "description": "Запрос аутентификации на прокси для статуса 407."
+        },
+        "x-more-info": {
+          "type": "string",
+          "description": "Дополнительная информация для кодов 402 и 418."
+        }
+      }
+    },
+    "EchoedRequest": {
+      "description": "Данные запроса. JSON, текст, поля формы и загруженные файлы возвращаются в отдельных полях.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "args": {
+            "type": "object"
+          },
+          "data": {
+            "type": "string"
+          },
+          "files": {
+            "type": "object"
+          },
+          "form": {
+            "type": "object"
+          },
+          "headers": {
+            "type": "object"
+          },
+          "json": {
+            "description": "Значение, полученное при разборе тела JSON. При отсутствии тела JSON поле содержит null."
+          },
+          "method": {
+            "type": "string"
+          },
+          "origin": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "parameters": {
+    "StatusCodes": {
+      "name": "codes",
+      "in": "path",
+      "required": true,
+      "type": "string",
+      "description": "Код состояния или список через запятую, например 200,404:2. Вес может быть дробным. Вес по умолчанию равен 1, нулевой вес исключает код из выбора."
+    },
+    "EchoRequestBody": {
+      "name": "body",
+      "in": "body",
+      "description": "Необязательное тело запроса в JSON или в виде текста. При некорректном application/json сервер возвращает HTTP 500. Поля формы и файлы можно отправить через HTTP-клиент с application/x-www-form-urlencoded или multipart/form-data.",
+      "schema": {
+        "example": {
+          "message": "hello"
+        }
+      }
+    }
+  }
 }

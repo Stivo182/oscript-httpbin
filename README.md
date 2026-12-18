@@ -46,6 +46,13 @@ httpbin run
 | `-p`, `--port` | TCP-порт сервиса | `3333` |
 | `-r`, `--routes` | Путь к файлу или каталогу с пользовательскими контроллерами | |
 
+#### Настройки:
+
+| Настройка | Переменная среды | По умолчанию | Описание |
+| --- | --- | --- | --- |
+| `httpbin.limits.bytes` | `HTTPBIN_LIMITS_BYTES` | 1 МиБ | Максимальный объем генерируемых данных в байтах для `/bytes`, `/stream-bytes`, `/range` и `/drip`. |
+| `httpbin.limits.seconds` | `HTTPBIN_LIMITS_SECONDS` | 10 с | Предел задержки для `/delay`, `/range` и `/drip`. |
+
 ### Тестирование через [OneUnit](https://github.com/sfaqer/OneUnit) <a name="testing-oneunit"></a>
 
 ``` bsl
@@ -167,7 +174,8 @@ httpbin run
 .Запустить()
 ```
 
-Запускает сервис и ждет, пока он подтвердит готовность. Использует [таймаут запуска](#таймаутзапуска). Если проверка готовности завершается ошибкой, метод останавливает запущенный им экземпляр.
+Запускает сервис и ждет, пока он подтвердит готовность.
+Использует [таймаут запуска](#таймаутзапуска). При ошибке проверки метод останавливает запущенный им экземпляр.
 
 #### Возвращаемое значение
 
@@ -179,7 +187,7 @@ httpbin run
 | --- | --- |
 | `operation.invalid_state` | Сервис уже запущен. |
 | `resource.not_found` | Исполняемый файл OneScript отсутствует. |
-| `operation.unavailable` | Сервис завершился до подтверждения готовности. |
+| `operation.unavailable` | Сервис завершился до готовности. Ошибка содержит код выхода и доступную диагностику. |
 | `resource.already_in_use` | По адресу сервиса получен HTTP 200 от другого сервиса. |
 | `operation.timeout` | Сервис не подтвердил готовность до истечения таймаута. |
 
@@ -227,7 +235,7 @@ httpbin run
 | `argument.invalid_type` | `Таймаут` передан значением недопустимого типа. |
 | `argument.invalid_value` | `Таймаут` равен нулю или отрицательный. |
 | `operation.invalid_state` | Сервис еще не запускали или предыдущий запуск уже завершен вызовом `Остановить()` или `ОжидатьЗавершения()`. |
-| `operation.unavailable` | Сервис завершился до подтверждения готовности. |
+| `operation.unavailable` | Сервис завершился до готовности. Ошибка содержит код выхода и доступную диагностику. |
 | `resource.already_in_use` | По адресу сервиса получен HTTP 200 от другого сервиса. |
 | `operation.timeout` | Сервис не подтвердил готовность до истечения таймаута. |
 
@@ -464,13 +472,13 @@ curl http://127.0.0.1:3333/order/add
 | `/cookies/delete?name` | ✅ | ✅ |
 | `/basic-auth/:user/:passwd` | ✅ | ✅ |
 | `/hidden-basic-auth/:user/:passwd` | ✅ | ✅ |
-| `/digest-auth/:qop/:user/:passwd/:algorithm` | ❌ | ✅ |
-| `/digest-auth/:qop/:user/:passwd` | ❌ | ✅ |
+| `/digest-auth/:qop/:user/:passwd/:algorithm` | ✅ | ✅ |
+| `/digest-auth/:qop/:user/:passwd` | ✅ | ✅ |
 | `/bearer` | ✅ | ✅ |
-| `/stream/:n` | ❌ | ✅ |
+| `/stream/:n` | ✅ | ✅ |
 | `/delay/:n` | ✅ | ✅ |
-| `/drip?numbytes=n&duration=s&delay=s&code=code` | ❌ | ✅ |
-| `/range/:n?duration=s&chunk_size=:n` | ❌ | ✅ |
+| `/drip?numbytes=n&duration=s&delay=s&code=code` | ✅ | ✅ |
+| `/range/:n?duration=s&chunk_size=n` | ✅ | ✅ |
 | `/html` | ✅ | ✅ |
 | `/robots.txt` | ✅ | ✅ |
 | `/deny` | ✅ | ✅ |
@@ -478,7 +486,7 @@ curl http://127.0.0.1:3333/order/add
 | `/cache/:n` | ✅ | ✅ |
 | `/etag/:etag` | ✅ | ✅ |
 | `/bytes/:n` | ✅ | ✅ |
-| `/stream-bytes/:n` | ❌ | ✅ |
+| `/stream-bytes/:n` | ✅ | ✅ |
 | `/links/:n` | ✅ | ✅ |
 | `/links/:n/:offset` | ✅ | ✅ |
 | `/image` | ✅ | ✅ |

@@ -52,6 +52,9 @@ httpbin run
 | --- | --- | --- | --- |
 | `httpbin.limits.bytes` | `HTTPBIN_LIMITS_BYTES` | 100 КиБ, для `/drip` 10 МиБ | Общий предел для `/bytes`, `/stream-bytes`, `/range` и `/drip`, если задан явно. |
 | `httpbin.limits.seconds` | `HTTPBIN_LIMITS_SECONDS` | 10 с | Предел задержки для `/delay`, `/range` и `/drip`. |
+| `httpbin.cors.credentialed.origins` | `HTTPBIN_CORS_CREDENTIALED_ORIGINS` | Пусто | HTTP(S)-источники для CORS с учетными данными, через запятую, например `http://localhost:3000`. Пустое значение разрешает CORS без учетных данных. `*` разрешает учетные данные для всех HTTP(S)-источников и `Origin: null`. |
+
+Запятая в списке CORS служит разделителем. Для источников с запятой в имени хоста доступен режим `*`.
 
 ### Тестирование через [OneUnit](https://github.com/sfaqer/OneUnit) <a name="testing-oneunit"></a>
 

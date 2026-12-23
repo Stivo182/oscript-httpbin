@@ -4242,20 +4242,30 @@
       "post": {
         "parameters": [
           {
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "description": "URL назначения. Поле обязательно хотя бы в одном источнике."
+          },
+          {
+            "in": "query",
+            "name": "status_code",
+            "type": "integer",
+            "allowEmptyValue": true,
+            "description": "По умолчанию 302. Пустое значение или целое число вне 300–399 также дают 302."
+          },
+          {
             "in": "formData",
             "name": "url",
-            "required": false,
             "type": "string",
-            "description": "URL назначения."
+            "description": "URL назначения. Используется, если url отсутствует в query."
           },
           {
             "in": "formData",
             "name": "status_code",
             "type": "integer",
-            "minimum": 300,
-            "maximum": 399,
-            "default": 302,
-            "description": "Желаемый статус. Для целых чисел вне диапазона 300–399 используется 302."
+            "allowEmptyValue": true,
+            "description": "Целый код, если его нет в query. Пустое значение или число вне 300–399 дают 302."
           }
         ],
         "consumes": [
@@ -4292,13 +4302,16 @@
           },
           "400": {
             "description": "Параметр url отсутствует, пуст, содержит неверный адрес или status_code задан неверно."
+          },
+          "default": {
+            "$ref": "#/responses/RedirectToLocation"
           }
         },
         "summary": "Перенаправляет на указанный URL.",
         "tags": [
           "Redirects"
         ],
-        "description": "Параметры строки запроса имеют приоритет над полями формы."
+        "description": "Для каждого поля query имеет приоритет над формой, даже при пустом значении."
       },
       "put": {
         "parameters": [
@@ -4625,29 +4638,39 @@
     },
     "/response-headers": {
       "get": {
-        "description": "Параметры строки запроса задают имена и значения заголовков ответа.",
+        "description": "Query-параметры, кроме status и служебных имен, задают заголовки ответа.",
         "parameters": [
           {
             "in": "query",
             "name": "X-Test",
-            "type": "string"
+            "description": "Пример заголовка. Повторите параметр для нескольких значений.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "multi"
           },
           {
-            "in": "query",
-            "name": "status",
-            "type": "integer",
-            "description": "Код ответа с телом от 200 до 599, кроме 204, 205 и 3xx."
+            "$ref": "#/parameters/ResponseHeadersStatus"
+          },
+          {
+            "$ref": "#/parameters/ResponseHeadersContentType"
           }
         ],
         "produces": [
-          "application/json"
+          "application/json",
+          "text/plain",
+          "application/octet-stream"
         ],
         "responses": {
           "200": {
-            "description": "Заголовки ответа."
+            "$ref": "#/responses/ResponseHeaders"
           },
           "400": {
-            "description": "Недопустимый статус ответа с телом."
+            "$ref": "#/responses/ResponseHeadersBadRequest"
+          },
+          "default": {
+            "$ref": "#/responses/ResponseHeaders"
           }
         },
         "summary": "Формирует заголовки ответа из параметров строки запроса.",
@@ -4656,29 +4679,39 @@
         ]
       },
       "post": {
-        "description": "Параметры строки запроса задают имена и значения заголовков ответа.",
+        "description": "Query-параметры, кроме status и служебных имен, задают заголовки ответа.",
         "parameters": [
           {
             "in": "query",
             "name": "X-Test",
-            "type": "string"
+            "description": "Пример заголовка. Повторите параметр для нескольких значений.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "multi"
           },
           {
-            "in": "query",
-            "name": "status",
-            "type": "integer",
-            "description": "Код ответа с телом от 200 до 599, кроме 204, 205 и 3xx."
+            "$ref": "#/parameters/ResponseHeadersStatus"
+          },
+          {
+            "$ref": "#/parameters/ResponseHeadersContentType"
           }
         ],
         "produces": [
-          "application/json"
+          "application/json",
+          "text/plain",
+          "application/octet-stream"
         ],
         "responses": {
           "200": {
-            "description": "Заголовки ответа."
+            "$ref": "#/responses/ResponseHeaders"
           },
           "400": {
-            "description": "Недопустимый статус ответа с телом."
+            "$ref": "#/responses/ResponseHeadersBadRequest"
+          },
+          "default": {
+            "$ref": "#/responses/ResponseHeaders"
           }
         },
         "summary": "Формирует заголовки ответа из параметров строки запроса.",
@@ -5325,6 +5358,61 @@
         }
       }
     },
+    "ResponseHeaders": {
+      "description": "Тело с заголовками в JSON при любом допустимом Content-Type. HTTP-код задает status или 200.",
+      "schema": {
+        "type": "object",
+        "required": [
+          "Content-Type"
+        ],
+        "properties": {
+          "Content-Type": {
+            "type": "string",
+            "description": "Тип ответа. По умолчанию application/json."
+          }
+        },
+        "additionalProperties": {
+          "description": "Строка или массив строк при повторе. X-Foo=a&X-Foo=b дает два поля X-Foo.",
+          "type": [
+            "string",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "examples": {
+        "application/json": {
+          "Content-Type": "application/json",
+          "X-Foo": [
+            "a",
+            "b"
+          ]
+        },
+        "text/plain": "{\"Content-Type\":\"text/plain\",\"X-Foo\":[\"a\",\"b\"]}\n",
+        "application/octet-stream": "{\"Content-Type\":\"application/octet-stream\",\"X-Foo\":[\"a\",\"b\"]}\n"
+      }
+    },
+    "ResponseHeadersBadRequest": {
+      "description": "При неверном status или при Location/Refresh вместе со status возвращается текст ошибки.",
+      "schema": {
+        "description": "JSON с заголовками при status=400, JSON с ошибкой заголовка или текст ошибки.",
+        "type": [
+          "object",
+          "string"
+        ]
+      },
+      "examples": {
+        "text/plain": "invalid status: use a code from 200 to 599 that allows a body (not 204, 205 or 3xx)\n",
+        "application/octet-stream": "{\"Content-Type\":\"application/octet-stream\",\"X-Foo\":\"a\"}\n",
+        "application/json": {
+          "status_code": 400,
+          "error": "Bad Request",
+          "detail": "Invalid Content-Type: expected one non-renderable media type"
+        }
+      }
+    },
     "ETagNotModified": {
       "description": "Заголовок If-None-Match содержит ETag ресурса или значение *. Ответ не содержит тела.",
       "headers": {
@@ -5461,6 +5549,21 @@
     }
   },
   "parameters": {
+    "ResponseHeadersContentType": {
+      "name": "Content-Type",
+      "in": "query",
+      "type": "string",
+      "description": "Задает тип ответа. Список produces содержит примеры. По умолчанию application/json."
+    },
+    "ResponseHeadersStatus": {
+      "name": "status",
+      "in": "query",
+      "type": "integer",
+      "minimum": 200,
+      "maximum": 599,
+      "default": 200,
+      "description": "Один код из трех цифр, 200–599, кроме 204, 205 и 3xx. Повтор или неверное значение дают 400."
+    },
     "StatusCodes": {
       "name": "codes",
       "in": "path",

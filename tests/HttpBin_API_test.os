@@ -1,6 +1,3 @@
-// BSLLS:UsingHardcodeNetworkAddress-off
-// BSLLS:LatinAndCyrillicSymbolInWord-off
-
 #Использовать asserts
 #Использовать 1connector
 #Использовать compressor

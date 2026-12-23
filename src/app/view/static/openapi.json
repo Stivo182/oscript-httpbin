@@ -1641,21 +1641,89 @@
       }
     },
     "/basic-auth/{user}/{passwd}": {
+      "parameters": [
+        {
+          "in": "path",
+          "required": true,
+          "name": "user",
+          "type": "string"
+        },
+        {
+          "in": "path",
+          "required": true,
+          "name": "passwd",
+          "type": "string"
+        }
+      ],
       "get": {
-        "parameters": [
-          {
-            "in": "path",
-            "required": true,
-            "name": "user",
-            "type": "string"
-          },
-          {
-            "in": "path",
-            "required": true,
-            "name": "passwd",
-            "type": "string"
-          }
+        "produces": [
+          "application/json"
         ],
+        "responses": {
+          "200": {
+            "description": "Аутентификация прошла успешно."
+          },
+          "401": {
+            "description": "Аутентификация не пройдена."
+          }
+        },
+        "summary": "Запрашивает аутентификацию HTTP Basic.",
+        "tags": [
+          "Auth"
+        ]
+      },
+      "post": {
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Аутентификация прошла успешно."
+          },
+          "401": {
+            "description": "Аутентификация не пройдена."
+          }
+        },
+        "summary": "Запрашивает аутентификацию HTTP Basic.",
+        "tags": [
+          "Auth"
+        ]
+      },
+      "put": {
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Аутентификация прошла успешно."
+          },
+          "401": {
+            "description": "Аутентификация не пройдена."
+          }
+        },
+        "summary": "Запрашивает аутентификацию HTTP Basic.",
+        "tags": [
+          "Auth"
+        ]
+      },
+      "patch": {
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Аутентификация прошла успешно."
+          },
+          "401": {
+            "description": "Аутентификация не пройдена."
+          }
+        },
+        "summary": "Запрашивает аутентификацию HTTP Basic.",
+        "tags": [
+          "Auth"
+        ]
+      },
+      "delete": {
         "produces": [
           "application/json"
         ],
@@ -1673,20 +1741,6 @@
         ]
       },
       "head": {
-        "parameters": [
-          {
-            "in": "path",
-            "required": true,
-            "name": "user",
-            "type": "string"
-          },
-          {
-            "in": "path",
-            "required": true,
-            "name": "passwd",
-            "type": "string"
-          }
-        ],
         "produces": [
           "application/json"
         ],
@@ -1713,24 +1767,107 @@
             "$ref": "#/responses/AutomaticOptions"
           }
         },
-        "parameters": [
-          {
-            "in": "path",
-            "required": true,
-            "name": "user",
-            "type": "string"
-          },
-          {
-            "in": "path",
-            "required": true,
-            "name": "passwd",
-            "type": "string"
-          }
-        ]
+        "description": "Маршрут также принимает TRACE."
       }
     },
     "/bearer": {
       "get": {
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Authorization",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Аутентификация прошла успешно."
+          },
+          "401": {
+            "description": "Аутентификация не пройдена."
+          }
+        },
+        "summary": "Запрашивает аутентификацию с токеном Bearer.",
+        "tags": [
+          "Auth"
+        ]
+      },
+      "post": {
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Authorization",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Аутентификация прошла успешно."
+          },
+          "401": {
+            "description": "Аутентификация не пройдена."
+          }
+        },
+        "summary": "Запрашивает аутентификацию с токеном Bearer.",
+        "tags": [
+          "Auth"
+        ]
+      },
+      "put": {
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Authorization",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Аутентификация прошла успешно."
+          },
+          "401": {
+            "description": "Аутентификация не пройдена."
+          }
+        },
+        "summary": "Запрашивает аутентификацию с токеном Bearer.",
+        "tags": [
+          "Auth"
+        ]
+      },
+      "patch": {
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Authorization",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Аутентификация прошла успешно."
+          },
+          "401": {
+            "description": "Аутентификация не пройдена."
+          }
+        },
+        "summary": "Запрашивает аутентификацию с токеном Bearer.",
+        "tags": [
+          "Auth"
+        ]
+      },
+      "delete": {
         "parameters": [
           {
             "in": "header",
@@ -1787,7 +1924,8 @@
           "200": {
             "$ref": "#/responses/AutomaticOptions"
           }
-        }
+        },
+        "description": "Маршрут также принимает TRACE."
       }
     },
     "/brotli": {
@@ -3156,21 +3294,89 @@
       }
     },
     "/hidden-basic-auth/{user}/{passwd}": {
+      "parameters": [
+        {
+          "in": "path",
+          "required": true,
+          "name": "user",
+          "type": "string"
+        },
+        {
+          "in": "path",
+          "required": true,
+          "name": "passwd",
+          "type": "string"
+        }
+      ],
       "get": {
-        "parameters": [
-          {
-            "in": "path",
-            "required": true,
-            "name": "user",
-            "type": "string"
-          },
-          {
-            "in": "path",
-            "required": true,
-            "name": "passwd",
-            "type": "string"
-          }
+        "produces": [
+          "application/json"
         ],
+        "responses": {
+          "200": {
+            "description": "Аутентификация прошла успешно."
+          },
+          "404": {
+            "description": "Аутентификация не пройдена."
+          }
+        },
+        "summary": "Запрашивает аутентификацию HTTP Basic.",
+        "tags": [
+          "Auth"
+        ]
+      },
+      "post": {
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Аутентификация прошла успешно."
+          },
+          "404": {
+            "description": "Аутентификация не пройдена."
+          }
+        },
+        "summary": "Запрашивает аутентификацию HTTP Basic.",
+        "tags": [
+          "Auth"
+        ]
+      },
+      "put": {
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Аутентификация прошла успешно."
+          },
+          "404": {
+            "description": "Аутентификация не пройдена."
+          }
+        },
+        "summary": "Запрашивает аутентификацию HTTP Basic.",
+        "tags": [
+          "Auth"
+        ]
+      },
+      "patch": {
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Аутентификация прошла успешно."
+          },
+          "404": {
+            "description": "Аутентификация не пройдена."
+          }
+        },
+        "summary": "Запрашивает аутентификацию HTTP Basic.",
+        "tags": [
+          "Auth"
+        ]
+      },
+      "delete": {
         "produces": [
           "application/json"
         ],
@@ -3188,20 +3394,6 @@
         ]
       },
       "head": {
-        "parameters": [
-          {
-            "in": "path",
-            "required": true,
-            "name": "user",
-            "type": "string"
-          },
-          {
-            "in": "path",
-            "required": true,
-            "name": "passwd",
-            "type": "string"
-          }
-        ],
         "produces": [
           "application/json"
         ],
@@ -3228,20 +3420,7 @@
             "$ref": "#/responses/AutomaticOptions"
           }
         },
-        "parameters": [
-          {
-            "in": "path",
-            "required": true,
-            "name": "user",
-            "type": "string"
-          },
-          {
-            "in": "path",
-            "required": true,
-            "name": "passwd",
-            "type": "string"
-          }
-        ]
+        "description": "Маршрут также принимает TRACE."
       }
     },
     "/html": {

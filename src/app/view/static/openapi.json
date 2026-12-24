@@ -1573,41 +1573,36 @@
       }
     },
     "/base64/{value}": {
+      "parameters": [
+        {
+          "default": "SFRUUEJJTiBpcyBhd2Vzb21l",
+          "description": "Base64 или Base64URL. Дополнение = необязательно. Кодируйте / как %2F.",
+          "in": "path",
+          "required": true,
+          "name": "value",
+          "type": "string"
+        }
+      ],
       "get": {
-        "parameters": [
-          {
-            "default": "SFRUUEJJTiBpcyBhd2Vzb21l",
-            "in": "path",
-            "required": true,
-            "name": "value",
-            "type": "string"
-          }
-        ],
         "produces": [
-          "text/html"
+          "text/plain"
         ],
         "responses": {
           "200": {
-            "description": "Декодированный текст. При ошибке декодирования возвращается сообщение с примером Base64."
+            "description": "Декодированный текст UTF-8 или сообщение об ошибке с примером Base64.",
+            "schema": {
+              "type": "string"
+            }
           }
         },
-        "summary": "Декодирует строку в формате Base64.",
+        "summary": "Декодирует строку в формате Base64 или Base64URL.",
         "tags": [
           "Dynamic data"
         ]
       },
       "head": {
-        "parameters": [
-          {
-            "default": "SFRUUEJJTiBpcyBhd2Vzb21l",
-            "in": "path",
-            "required": true,
-            "name": "value",
-            "type": "string"
-          }
-        ],
         "produces": [
-          "text/html"
+          "text/plain"
         ],
         "responses": {
           "200": {
@@ -1628,16 +1623,7 @@
           "200": {
             "$ref": "#/responses/AutomaticOptions"
           }
-        },
-        "parameters": [
-          {
-            "default": "SFRUUEJJTiBpcyBhd2Vzb21l",
-            "in": "path",
-            "required": true,
-            "name": "value",
-            "type": "string"
-          }
-        ]
+        }
       }
     },
     "/basic-auth/{user}/{passwd}": {

@@ -464,6 +464,7 @@
 Процедура HeadСохраняетСтатусИЗаголовкиПриПустомТеле() Экспорт
 
 	ПроверитьHead("get", "Content-Type: application/json");
+	ПроверитьHead("base64/YWI-YWI_eA", "Content-Type: text/plain; charset=utf-8");
 	ПроверитьHead("range/3", "Content-Length: 3");
 
 КонецПроцедуры

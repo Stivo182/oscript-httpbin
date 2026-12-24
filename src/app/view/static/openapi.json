@@ -4904,7 +4904,13 @@
         ],
         "responses": {
           "200": {
-            "description": "Заголовки ответа."
+            "description": "Заголовки ответа.",
+            "headers": {
+              "Content-Length": {
+                "type": "integer",
+                "description": "Размер тела соответствующего GET в байтах."
+              }
+            }
           },
           "400": {
             "description": "Недопустимый статус ответа с телом."
@@ -5549,15 +5555,26 @@
     },
     "ResponseHeaders": {
       "description": "Тело с заголовками в JSON при любом допустимом Content-Type. HTTP-код задает status или 200.",
+      "headers": {
+        "Content-Length": {
+          "type": "integer",
+          "description": "Фактический размер тела в байтах."
+        }
+      },
       "schema": {
         "type": "object",
         "required": [
-          "Content-Type"
+          "Content-Type",
+          "Content-Length"
         ],
         "properties": {
           "Content-Type": {
             "type": "string",
             "description": "Тип ответа. По умолчанию application/json."
+          },
+          "Content-Length": {
+            "type": "string",
+            "description": "Размер тела в байтах, включая это поле. Значение вычисляет сервер."
           }
         },
         "additionalProperties": {
@@ -5577,10 +5594,12 @@
           "X-Foo": [
             "a",
             "b"
-          ]
+          ],
+          "Content-Length": "76"
         },
-        "text/plain": "{\"Content-Type\":\"text/plain\",\"X-Foo\":[\"a\",\"b\"]}\n",
-        "application/octet-stream": "{\"Content-Type\":\"application/octet-stream\",\"X-Foo\":[\"a\",\"b\"]}\n"
+        "text/plain": "{\"Content-Type\":\"text/plain\",\"X-Foo\":[\"a\",\"b\"],\"Content-Length\":\"70\"}\n",
+        "application/octet-stream":
+          "{\"Content-Type\":\"application/octet-stream\",\"X-Foo\":[\"a\",\"b\"],\"Content-Length\":\"84\"}\n"
       }
     },
     "ResponseHeadersBadRequest": {
@@ -5594,7 +5613,8 @@
       },
       "examples": {
         "text/plain": "invalid status: use a code from 200 to 599 that allows a body (not 204, 205 or 3xx)\n",
-        "application/octet-stream": "{\"Content-Type\":\"application/octet-stream\",\"X-Foo\":\"a\"}\n",
+        "application/octet-stream":
+          "{\"Content-Type\":\"application/octet-stream\",\"X-Foo\":\"a\",\"Content-Length\":\"78\"}\n",
         "application/json": {
           "status_code": 400,
           "error": "Bad Request",

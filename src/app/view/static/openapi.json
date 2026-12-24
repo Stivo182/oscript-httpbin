@@ -5008,23 +5008,23 @@
       "parameters": [
         {
           "$ref": "#/parameters/StatusCodes"
+        },
+        {
+          "$ref": "#/parameters/StatusBody"
         }
       ],
       "delete": {
         "produces": [
           "text/html",
+          "text/plain",
           "application/json"
         ],
         "responses": {
           "200": {
-            "description": "Выбран статус 200."
+            "$ref": "#/responses/SelectedStatusOk"
           },
           "400": {
-            "description": "Выбран статус 400 либо список содержит неверный код состояния или недопустимый вес.",
-            "schema": {
-              "type": "string",
-              "description": "При ошибке разбора возвращается сообщение."
-            }
+            "$ref": "#/responses/SelectedStatusBadRequest"
           },
           "406": {
             "$ref": "#/responses/NotAcceptable"
@@ -5041,18 +5041,15 @@
       "get": {
         "produces": [
           "text/html",
+          "text/plain",
           "application/json"
         ],
         "responses": {
           "200": {
-            "description": "Выбран статус 200."
+            "$ref": "#/responses/SelectedStatusOk"
           },
           "400": {
-            "description": "Выбран статус 400 либо список содержит неверный код состояния или недопустимый вес.",
-            "schema": {
-              "type": "string",
-              "description": "При ошибке разбора возвращается сообщение."
-            }
+            "$ref": "#/responses/SelectedStatusBadRequest"
           },
           "406": {
             "$ref": "#/responses/NotAcceptable"
@@ -5069,18 +5066,15 @@
       "patch": {
         "produces": [
           "text/html",
+          "text/plain",
           "application/json"
         ],
         "responses": {
           "200": {
-            "description": "Выбран статус 200."
+            "$ref": "#/responses/SelectedStatusOk"
           },
           "400": {
-            "description": "Выбран статус 400 либо список содержит неверный код состояния или недопустимый вес.",
-            "schema": {
-              "type": "string",
-              "description": "При ошибке разбора возвращается сообщение."
-            }
+            "$ref": "#/responses/SelectedStatusBadRequest"
           },
           "406": {
             "$ref": "#/responses/NotAcceptable"
@@ -5097,18 +5091,15 @@
       "post": {
         "produces": [
           "text/html",
+          "text/plain",
           "application/json"
         ],
         "responses": {
           "200": {
-            "description": "Выбран статус 200."
+            "$ref": "#/responses/SelectedStatusOk"
           },
           "400": {
-            "description": "Выбран статус 400 либо список содержит неверный код состояния или недопустимый вес.",
-            "schema": {
-              "type": "string",
-              "description": "При ошибке разбора возвращается сообщение."
-            }
+            "$ref": "#/responses/SelectedStatusBadRequest"
           },
           "406": {
             "$ref": "#/responses/NotAcceptable"
@@ -5125,18 +5116,15 @@
       "put": {
         "produces": [
           "text/html",
+          "text/plain",
           "application/json"
         ],
         "responses": {
           "200": {
-            "description": "Выбран статус 200."
+            "$ref": "#/responses/SelectedStatusOk"
           },
           "400": {
-            "description": "Выбран статус 400 либо список содержит неверный код состояния или недопустимый вес.",
-            "schema": {
-              "type": "string",
-              "description": "При ошибке разбора возвращается сообщение."
-            }
+            "$ref": "#/responses/SelectedStatusBadRequest"
           },
           "406": {
             "$ref": "#/responses/NotAcceptable"
@@ -5153,14 +5141,28 @@
       "head": {
         "produces": [
           "text/html",
+          "text/plain",
           "application/json"
         ],
         "responses": {
           "200": {
-            "description": "Выбран статус 200."
+            "description": "Выбран статус 200. Ответ на HEAD не содержит тела.",
+            "headers": {
+              "Vary": {
+                "type": "string",
+                "description": "Содержит Accept, если body включает описание статуса."
+              }
+            }
           },
           "400": {
-            "description": "Выбран статус 400 либо список содержит неверный код состояния или недопустимый вес."
+            "description":
+              "Выбран статус 400 либо список содержит неверный код или вес. Ответ на HEAD не содержит тела.",
+            "headers": {
+              "Vary": {
+                "type": "string",
+                "description": "Содержит Accept, если выбран статус 400 и body включает описание."
+              }
+            }
           },
           "406": {
             "$ref": "#/responses/NotAcceptableHeaders"
@@ -5194,10 +5196,11 @@
             "$ref": "#/responses/NotAcceptable"
           },
           "default": {
-            "$ref": "#/responses/SelectedStatus"
+            "$ref": "#/responses/SelectedStatusOptions"
           }
         },
         "summary": "Возвращает запрошенный статус или выбирает его с учетом весов.",
+        "description": "Обычный запрос OPTIONS игнорирует параметр body.",
         "tags": [
           "Status codes"
         ]
@@ -5505,6 +5508,27 @@
       "name": "Anything"
     }
   ],
+  "definitions": {
+    "StatusResponseBody": {
+      "description": "Строка для текстового ответа или объект для описания статуса в JSON.",
+      "type": [
+        "string",
+        "object"
+      ],
+      "required": [
+        "code",
+        "description"
+      ],
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    }
+  },
   "responses": {
     "AutomaticOptions": {
       "description": "Допустимые HTTP-методы для маршрута.",
@@ -5646,8 +5670,83 @@
         }
       }
     },
+    "SelectedStatusOk": {
+      "description": "Выбран статус 200. Тело с описанием появляется при body=1 или body=true.",
+      "headers": {
+        "Vary": {
+          "type": "string",
+          "description": "Содержит Accept, если body включает описание статуса."
+        }
+      },
+      "schema": {
+        "$ref": "#/definitions/StatusResponseBody"
+      },
+      "examples": {
+        "application/json": {
+          "code": 200,
+          "description": "OK"
+        },
+        "text/plain": "200 OK\n"
+      }
+    },
+    "SelectedStatusBadRequest": {
+      "description":
+        "Текст ошибки — `Invalid status code` или `Invalid weight`. При выборе 400 параметр body включает описание.",
+      "headers": {
+        "Vary": {
+          "type": "string",
+          "description": "Содержит Accept, если выбран статус 400 и body включает описание."
+        }
+      },
+      "schema": {
+        "$ref": "#/definitions/StatusResponseBody"
+      },
+      "examples": {
+        "application/json": {
+          "code": 400,
+          "description": "Bad Request"
+        },
+        "text/plain": "400 Bad Request\n"
+      }
+    },
     "SelectedStatus": {
-      "description": "Возвращает выбранный HTTP-статус. Наличие и формат тела зависят от статуса.",
+      "description":
+        "При body=1 или body=true добавляет описание, кроме статусов 1xx, 204, 205, 304, 402, 406 и 418.",
+      "headers": {
+        "Vary": {
+          "type": "string",
+          "description": "Содержит Accept, если body включает описание статуса."
+        },
+        "Location": {
+          "type": "string",
+          "description": "URL перенаправления для кодов от 301 до 307, кроме 304."
+        },
+        "WWW-Authenticate": {
+          "type": "string",
+          "description": "Запрос аутентификации Basic для статуса 401."
+        },
+        "Proxy-Authenticate": {
+          "type": "string",
+          "description": "Запрос аутентификации на прокси для статуса 407."
+        },
+        "x-more-info": {
+          "type": "string",
+          "description": "Дополнительная информация для кодов 402 и 418."
+        }
+      },
+      "schema": {
+        "$ref": "#/definitions/StatusResponseBody"
+      },
+      "examples": {
+        "application/json": {
+          "code": 201,
+          "description": "Created"
+        },
+        "text/plain": "201 Created\n"
+      }
+    },
+    "SelectedStatusOptions": {
+      "description": "Выбранный HTTP-статус. Для некоторых статусов возвращается специальное тело ответа.",
       "headers": {
         "Location": {
           "type": "string",
@@ -5673,6 +5772,10 @@
     "SelectedStatusHeaders": {
       "description": "Выбранный HTTP-статус и соответствующие заголовки. Ответ на HEAD не содержит тела.",
       "headers": {
+        "Vary": {
+          "type": "string",
+          "description": "Содержит Accept, если body включает описание статуса."
+        },
         "Location": {
           "type": "string",
           "description": "URL перенаправления для кодов от 301 до 307, кроме 304."
@@ -5750,6 +5853,14 @@
       "type": "string",
       "description":
         "Код или список (200,404:2). Вес может быть дробным, по умолчанию 1. Вес 0 исключает код. Суффикс игнорируется."
+    },
+    "StatusBody": {
+      "name": "body",
+      "in": "query",
+      "required": false,
+      "type": "string",
+      "description":
+        "Первое значение 1 или true без учета регистра включает описание. Accept выбирает JSON или обычный текст."
     },
     "EchoRequestBody": {
       "name": "body",

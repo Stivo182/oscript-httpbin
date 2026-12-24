@@ -16,8 +16,6 @@
     * 2.4\. [Swagger UI](#swagger-ui)
 * 3\. [Программный интерфейс](#api)
 * 4\. [Пользовательские эндпоинты](#custom-endpoints)
-* 5\. [Ограничения](#limitations)
-* 6\. [Сравнение с httpbin.org](#comparison)
 
 ## Установка <a name="installation"></a>
 
@@ -38,6 +36,7 @@ httpbin run
 ```
 
 По умолчанию сервер слушает порт `3333` на всех сетевых интерфейсах. С той же машины к нему можно обращаться по адресу `http://127.0.0.1:3333`.
+Сервис работает только по HTTP.
 
 При запуске `httpbin run --port 0` операционная система выбирает свободный порт,
 а CLI печатает фактический адрес отдельной строкой.
@@ -54,7 +53,7 @@ httpbin run
 | Настройка | Переменная среды | По умолчанию | Описание |
 | --- | --- | --- | --- |
 | `httpbin.limits.bytes` | `HTTPBIN_LIMITS_BYTES` | 100 КиБ, для `/drip` 10 МиБ | Общий предел для `/bytes`, `/stream-bytes`, `/range` и `/drip`, если задан явно. |
-| `httpbin.limits.seconds` | `HTTPBIN_LIMITS_SECONDS` | 10 с | Предел задержки для `/delay`, `/range` и `/drip`. |
+| `httpbin.limits.seconds` | `HTTPBIN_LIMITS_SECONDS` | 10 с | Предел задержки для `/delay`, длительности для `/range` и суммы `delay + duration` для `/drip`. При превышении лимита `/drip` возвращает HTTP 400. |
 | `httpbin.cors.credentialed.origins` | `HTTPBIN_CORS_CREDENTIALED_ORIGINS` | Пусто | HTTP(S)-источники для CORS с учетными данными, через запятую, например `http://localhost:3000`. Пустое значение разрешает CORS без учетных данных. `*` разрешает учетные данные для всех HTTP(S)-источников и `Origin: null`. |
 
 Запятая в списке CORS служит разделителем. Для источников с запятой в имени хоста доступен режим `*`.
@@ -224,6 +223,8 @@ httpbin run
 ```
 
 Ждет, пока запущенный экземпляр вернет HTTP 200. Если срок истек во время запроса, метод может вернуть управление позже.
+После `operation.timeout` процесс может продолжать работу. Повторите `ОжидатьГотовности()` или остановите сервис
+вызовом `Остановить()`.
 
 #### Параметры
 
@@ -444,70 +445,3 @@ httpbin run --routes ./routes
 ``` bash
 curl http://127.0.0.1:3333/order/add
 ```
-
-## Ограничения <a name="limitations"></a>
-
-- **Отсутствие поддержки HTTPS**: Сервис работает только по протоколу HTTP.
-
-## Сравнение с httpbin.org <a name="comparison"></a>
-
-| Эндпоинт | oscript-httpbin | httpbin.org |
-| --- | :-: | :-: |
-| `/ip` | ✅ | ✅ |
-| `/uuid` | ✅ | ✅ |
-| `/uuid/:n` | ✅ | ❌ |
-| `/user-agent` | ✅ | ✅ |
-| `/headers` | ✅ | ✅ |
-| `/get` | ✅ | ✅ |
-| `/post` | ✅ | ✅ |
-| `/put` | ✅ | ✅ |
-| `/patch` | ✅ | ✅ |
-| `/delete` | ✅ | ✅ |
-| `/anything` | ✅ | ✅ |
-| `/anything/:anything` | ✅ | ✅ |
-| `/dump/request` | ✅ | ✅ |
-| `/base64/:value` | ✅ | ✅ |
-| `/encoding/utf8` | ✅ | ✅ |
-| `/gzip` | ✅ | ✅ |
-| `/deflate` | ✅ | ✅ |
-| `/brotli` | ✅ | ✅ |
-| `/zstd` | ✅ | ❌ |
-| `/status/:code` | ✅ | ✅ |
-| `/response-headers?key=val` | ✅ | ✅ |
-| `/redirect/:n` | ✅ | ✅ |
-| `/redirect-to?url=foo` | ✅ | ✅ |
-| `/redirect-to?url=foo&status_code=307` | ✅ | ✅ |
-| `/relative-redirect/:n` | ✅ | ✅ |
-| `/absolute-redirect/:n` | ✅ | ✅ |
-| `/cookies` | ✅ | ✅ |
-| `/cookies/set?name=value` | ✅ | ✅ |
-| `/cookies/set/:name/:value` | ✅ | ✅ |
-| `/cookies/delete?name` | ✅ | ✅ |
-| `/basic-auth/:user/:passwd` | ✅ | ✅ |
-| `/hidden-basic-auth/:user/:passwd` | ✅ | ✅ |
-| `/digest-auth/:qop/:user/:passwd/:algorithm` | ✅ | ✅ |
-| `/digest-auth/:qop/:user/:passwd/:algorithm/:stale_after` | ✅ | ✅ |
-| `/digest-auth/:qop/:user/:passwd` | ✅ | ✅ |
-| `/bearer` | ✅ | ✅ |
-| `/stream/:n` | ✅ | ✅ |
-| `/delay/:n` | ✅ | ✅ |
-| `/drip?numbytes=n&duration=s&delay=s&code=code` | ✅ | ✅ |
-| `/range/:n?duration=s&chunk_size=n` | ✅ | ✅ |
-| `/html` | ✅ | ✅ |
-| `/robots.txt` | ✅ | ✅ |
-| `/deny` | ✅ | ✅ |
-| `/cache` | ✅ | ✅ |
-| `/cache/:n` | ✅ | ✅ |
-| `/etag/:etag` | ✅ | ✅ |
-| `/bytes/:n` | ✅ | ✅ |
-| `/stream-bytes/:n` | ✅ | ✅ |
-| `/links/:n` | ✅ | ✅ |
-| `/links/:n/:offset` | ✅ | ✅ |
-| `/image` | ✅ | ✅ |
-| `/image/png` | ✅ | ✅ |
-| `/image/jpeg` | ✅ | ✅ |
-| `/image/webp` | ✅ | ✅ |
-| `/image/svg` | ✅ | ✅ |
-| `/forms/post` | ✅ | ✅ |
-| `/xml` | ✅ | ✅ |
-| `/json` | ✅ | ✅ |
